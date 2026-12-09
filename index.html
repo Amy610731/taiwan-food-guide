@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="台灣美食攻略" />
+  <meta name="theme-color" content="#0f2444" />
+  <title>台灣 22 縣市美食攻略｜手機・iPad 分區指南</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230f2444%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2734%27%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27%230f2444%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2796%27%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --placeholder: #94a3b8;
+      --hero-from: #0b1c36;
+      --hero-to: #1b3a66;
+      --hero-text: #ffffff;
+      --hero-muted: #cbd5e1;
+      --gold-bg: rgba(245, 208, 138, 0.16);
+      --gold-border: rgba(245, 208, 138, 0.45);
+      --gold-text: #fde68a;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-text: #ffffff;
+      --secondary-bg: #eff6ff;
+      --secondary-text: #1e40af;
+      --link: #2563eb;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 8px 22px rgba(15, 23, 42, 0.09);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #131d31;
+      --surface-soft: #0f1729;
+      --border: #24324a;
+      --border-strong: #334666;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --placeholder: #64748b;
+      --hero-from: #071122;
+      --hero-to: #162b4d;
+      --hero-text: #f8fafc;
+      --hero-muted: #94a3b8;
+      --gold-bg: rgba(251, 191, 36, 0.14);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --gold-text: #fcd34d;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-text: #ffffff;
+      --secondary-bg: rgba(59, 130, 246, 0.16);
+      --secondary-text: #93c5fd;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --error: #f87171;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.42);
+      --nav-bg: rgba(19, 29, 49, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 32px; }
+    }
+
+    /* Hero Banner (inspired by Site 1 travel guide) */
+    .hero-wrap {
+      background: linear-gradient(155deg, var(--hero-from) 0%, var(--hero-to) 100%);
+      color: var(--hero-text);
+      padding: calc(18px + env(safe-area-inset-top)) 16px 34px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    @media (min-width: 768px) {
+      .hero-wrap { padding: 28px 24px 44px; border-bottom-left-radius: 34px; border-bottom-right-radius: 34px; }
+      .container { padding: 0 20px; }
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .hero-title {
+      margin: 10px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    @media (min-width: 768px) { .hero-title { font-size: 28px; } }
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--hero-muted);
+      max-width: 720px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      max-width: 460px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-num { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 11px; color: var(--hero-muted); margin-top: 1px; }
+
+    /* Floating Navigation Deck */
+    .main-stack {
+      margin-top: -18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 768px) { .panel { padding: 18px 20px; } }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Horizontal Scroll Strips */
+    .h-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    /* Pills & Buttons */
+    .pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .pill-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+    }
+    .pill-btn.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* 22-County Sub-Panel */
+    .county-box {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .county-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .region-tab {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .region-tab.active {
+      background: var(--secondary-bg);
+      border-color: var(--primary);
+      color: var(--secondary-text);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .county-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .county-chip {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .county-chip:hover { border-color: var(--primary); }
+    .county-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* Quick Actions Bar */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ml-auto { margin-left: auto; }
+
+    /* District Bar & Filters */
+    .view-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .view-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .view-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .result-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .district-tab {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .district-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .filters-grid.mobile-hidden { display: none; }
+    @media (min-width: 768px) {
+      .filters-grid, .filters-grid.mobile-hidden {
+        display: grid;
+        grid-template-columns: 5fr 4fr 3fr;
+      }
+      .mobile-only { display: none !important; }
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      font-family: inherit;
+    }
+    @media (min-width: 768px) {
+      .input, .select { font-size: 13px; min-height: 38px; padding: 7px 11px; }
+    }
+    .input::placeholder { color: var(--placeholder); }
+    .input:focus, .select:focus { outline: none; border-color: var(--primary); }
+    .filter-row-end { display: flex; gap: 6px; }
+
+    .pocket-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pocket-bar.show { display: flex; }
+
+    /* Cards Grid: 1-col iPhone, 2-col iPad Portrait, 3-col iPad Landscape / Desktop */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 700px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+    @media (min-width: 1080px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .food-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .food-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .food-card.visited { border-color: var(--success); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge-dist {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-cat {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .price-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .store-name {
+      margin: 8px 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .store-addr {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .must-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .must-box strong { color: var(--text); }
+    .store-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .act-link, .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .act-link { color: var(--link); }
+    .act-btn.saved {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .act-btn.done {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .act-del {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--error);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Strategy Grid */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 768px) { .strategy-grid { grid-template-columns: repeat(3, 1fr); } }
+    .strategy-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+    }
+    .strategy-head { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .strategy-list { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+    .strategy-list li { margin-bottom: 5px; }
+
+    /* Radar Grid */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 700px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .radar-grid { grid-template-columns: repeat(5, 1fr); } }
+    .radar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .radar-btn:hover { border-color: var(--primary); }
+    .radar-arrow { color: var(--link); font-weight: 700; }
+
+    /* Mobile Bottom Tab Bar (Thumb-friendly for iPhone) */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+    .mnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .mnav-btn.active { color: var(--primary); }
+    .mnav-icon { font-size: 18px; line-height: 1; }
+
+    /* Empty State & Footer */
+    .empty-box {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+    }
+    .empty-box.show { display: block; }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 18px 8px 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .form-field { margin-bottom: 10px; }
+    .form-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    textarea.input { min-height: 92px; resize: vertical; font-family: monospace; font-size: 12px; }
+
+    /* Toast */
+    .toast {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 70;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { display: block; }
+    @media (min-width: 768px) { .toast { bottom: 24px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Banner -->
+  <header class="hero-wrap" id="top-anchor">
+    <div class="container">
+      <div class="hero-top">
+        <span class="hero-badge">🇹🇼 TAIWAN 22-COUNTY FOOD GUIDE｜手機・iPad 專用版</span>
+        <button id="btn-theme" type="button" class="theme-btn">🌙 深色模式</button>
+      </div>
+      <h1 class="hero-title">台灣 22 縣市美食攻略</h1>
+      <p class="hero-sub">
+        專為常跑 <strong>台北 / 新北 / 台中 / 花蓮</strong> 打造深度分區，並完整收錄全台 22 縣市必吃老店、時段攻略、Google Maps 10 大雷達與手機／iPad 口袋同步。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num">22</div><div class="stat-lbl">全台縣市</div></div>
+        <div class="stat-box"><div id="stat-total" class="stat-num">0</div><div class="stat-lbl">收錄店家</div></div>
+        <div class="stat-box"><div id="stat-saved" class="stat-num">0</div><div class="stat-lbl">口袋收藏</div></div>
+        <div class="stat-box"><div id="stat-visited" class="stat-num">0</div><div class="stat-lbl">已踩點</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container main-stack">
+    <!-- City & County Navigator -->
+    <section class="panel" id="nav-panel">
+      <div class="section-label">★ 常跑四城（深度分區）與快捷總覽</div>
+      <nav class="h-scroll" aria-label="常跑四城切換">
+        <button data-city="taipei" class="pill-btn featured-pill">🏙️ 台北市 (5區)</button>
+        <button data-city="newtaipei" class="pill-btn featured-pill">🌉 新北市 (5區)</button>
+        <button data-city="taichung" class="pill-btn featured-pill">☀️ 台中市 (5區)</button>
+        <button data-city="hualien" class="pill-btn featured-pill">⛰️ 花蓮縣 (4區)</button>
+        <button data-city="all" class="pill-btn featured-pill">🇹🇼 全台總覽</button>
+        <button data-city="pocket" class="pill-btn featured-pill">⭐ 口袋名單 <span id="pill-pocket-count" class="pill-count">0</span></button>
+      </nav>
+
+      <!-- All 22 Counties -->
+      <div class="county-box" id="county-box">
+        <div class="county-header">
+          <div class="h-scroll">
+            <button type="button" data-region-tab="north" class="region-tab">北部 (7)</button>
+            <button type="button" data-region-tab="central" class="region-tab">中部 (5)</button>
+            <button type="button" data-region-tab="south" class="region-tab">南部 (5)</button>
+            <button type="button" data-region-tab="east" class="region-tab">東部 (2)</button>
+            <button type="button" data-region-tab="islands" class="region-tab">離島 (3)</button>
+          </div>
+          <button id="btn-toggle-all-counties" type="button" class="link-btn">展開全部 22 縣市 ▾</button>
+        </div>
+        <div id="county-pills" class="county-grid"></div>
+      </div>
+
+      <!-- Quick Action Bar -->
+      <div class="quick-bar">
+        <a href="#district-section" class="quick-link">📌 分區清單</a>
+        <a href="#strategy-section" class="quick-link">⏰ 覓食攻略</a>
+        <a href="#radar-section" class="quick-link">🧭 地圖雷達</a>
+        <button id="btn-open-sync" type="button" class="btn-secondary">🔄 手機/iPad 同步</button>
+        <button id="btn-open-add" type="button" class="btn-primary ml-auto">＋ 新增私房店</button>
+      </div>
+    </section>
+
+    <!-- District Tabs + Filter Panel -->
+    <section class="panel" id="district-section">
+      <div class="view-head">
+        <div>
+          <h2 id="view-title" class="view-title">台北市美食攻略</h2>
+          <p id="view-subtitle" class="view-sub"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="toggle-filters-mobile" type="button" class="btn-secondary mobile-only">🔍 篩選 ▾</button>
+          <span id="result-count" class="result-badge"></span>
+        </div>
+      </div>
+
+      <div id="district-tabs" class="h-scroll"></div>
+
+      <!-- Pocket List Toolbar -->
+      <div id="pocket-toolbar" class="pocket-bar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button data-pocket-filter="all" class="region-tab pocket-filter-btn">全部收藏</button>
+          <button data-pocket-filter="todo" class="region-tab pocket-filter-btn">還沒吃過</button>
+          <button data-pocket-filter="visited" class="region-tab pocket-filter-btn">已踩點</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btn-copy-pocket" type="button" class="btn-secondary">📋 複製清單</button>
+          <button id="btn-sync-from-pocket" type="button" class="btn-secondary">🔄 跨裝置同步</button>
+          <button id="btn-add-from-pocket" type="button" class="btn-primary">＋ 自訂店家</button>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div id="filter-panel" class="filters-grid mobile-hidden">
+        <input id="search-input" type="search" class="input" placeholder="搜尋店名、必點菜色、夜市、縣市..." />
+        <select id="category-select" class="select">
+          <option value="all">全部店家分類（9大類）</option>
+          <option value="在地特色小吃">🍜 在地特色小吃</option>
+          <option value="夜市美食">🏮 夜市美食</option>
+          <option value="傳統市場美食">🥬 傳統市場美食</option>
+          <option value="熱門美食">🔥 熱門美食</option>
+          <option value="在地人推薦">👍 在地人推薦</option>
+          <option value="百年老店">🏛️ 百年老店</option>
+          <option value="咖啡甜點">☕ 咖啡甜點</option>
+          <option value="異國料理">🌍 異國料理</option>
+          <option value="素食料理">🥗 素食料理</option>
+        </select>
+        <div class="filter-row-end">
+          <select id="meal-select" class="select">
+            <option value="all">全部時段</option>
+            <option value="早午餐">🌅 早午餐</option>
+            <option value="午晚餐">🍽️ 午晚餐</option>
+            <option value="下午茶甜點">🍰 下午茶甜點</option>
+            <option value="宵夜夜市">🌙 宵夜夜市</option>
+          </select>
+          <button id="btn-reset-filters" type="button" class="btn-secondary">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurant Cards -->
+    <section aria-label="店家卡片列表">
+      <div id="cards-grid" class="cards-grid"></div>
+      <div id="empty-state" class="panel empty-box">
+        <div style="font-size:28px;margin-bottom:6px;">🍽️</div>
+        <div id="empty-title" style="font-weight:700;font-size:15px;">目前沒有符合條件的店家</div>
+        <p id="empty-desc" style="font-size:12px;color:var(--muted);margin-top:6px;">可清除篩選條件，或直接使用下方 Google Maps 雷達查詢最新營業店家。</p>
+      </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="panel" id="strategy-section">
+      <h2 id="strategy-title" class="view-title" style="font-size:16px;">⏰ 覓食時段與動線攻略</h2>
+      <p class="view-sub">依造訪時段搭配周邊分區，避開公休與排隊地雷</p>
+      <div id="strategy-grid" class="strategy-grid"></div>
+    </section>
+
+    <!-- 10-Category Google Maps Radar -->
+    <section class="panel" id="radar-section">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title" style="font-size:16px;">🧭 Google Maps 10 大分類美食雷達</h2>
+          <p class="view-sub">在 iPhone / iPad 點擊會自動開啟 Google Maps App 查詢目前地區最新營業店家。</p>
+        </div>
+        <div style="width:100%;max-width:280px;">
+          <input id="radar-region-input" type="search" class="input" placeholder="輸入地區（留空帶入目前分區）" />
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;">
+        <span style="color:var(--muted);">搜尋地區：</span>
+        <span id="radar-active-label" class="badge-dist" style="font-size:12px;padding:4px 10px;">台北市</span>
+        <button type="button" data-quick-region="台北市 大安區" class="county-chip quick-radar-btn" style="min-height:30px;padding:3px 8px;">台北大安</button>
+        <button type="button" data-quick-region="新北市 板橋區" class="county-chip quick-radar-btn" style="min-height:30px;padding:3px 8px;">新北板橋</button>
+        <button type="button" data-quick-region="台中市 西區" class="county-chip quick-radar-btn" style="min-height:30px;padding:3px 8px;">台中西區</button>
+        <button type="button" data-quick-region="台南市 中西區" class="county-chip quick-radar-btn" style="min-height:30px;padding:3px 8px;">台南中西</button>
+        <button type="button" data-quick-region="花蓮縣 花蓮市" class="county-chip quick-radar-btn" style="min-height:30px;padding:3px 8px;">花蓮市區</button>
+      </div>
+      <div id="radar-buttons" class="radar-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>💡 小技巧：在 iPhone / iPad 的 Safari 點底部「分享」→「加入主畫面」，就能像 App 一樣一秒開啟查詢！</div>
+      <div style="margin-top:4px;">出發前建議點擊卡片上的「🗺️ 地圖導航」確認當日最新營業狀態。</div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav" aria-label="手機快捷列">
+    <button type="button" data-mnav="featured" class="mnav-btn active"><span class="mnav-icon">🏙️</span><span>常跑四城</span></button>
+    <button type="button" data-mnav="counties" class="mnav-btn"><span class="mnav-icon">🇹🇼</span><span>22縣市</span></button>
+    <button type="button" data-mnav="search" class="mnav-btn"><span class="mnav-icon">🔍</span><span>搜尋</span></button>
+    <button type="button" data-mnav="radar" class="mnav-btn"><span class="mnav-icon">🧭</span><span>地圖雷達</span></button>
+    <button type="button" data-mnav="pocket" class="mnav-btn"><span class="mnav-icon">⭐</span><span id="mnav-pocket-lbl">口袋</span></button>
+  </nav>
+
+  <!-- Add Custom Spot Modal -->
+  <div id="add-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">＋ 新增我的私房美食</h3>
+        <button id="btn-close-add" type="button" class="link-btn" style="font-size:16px;color:var(--muted);">✕</button>
+      </div>
+      <form id="custom-spot-form">
+        <div class="form-field">
+          <label>店名 *</label>
+          <input id="f-name" required type="text" class="input" placeholder="例：阿明豬心冬粉" />
+        </div>
+        <div class="form-2col">
+          <div class="form-field">
+            <label>縣市（全台 22 縣市）*</label>
+            <select id="f-city" class="select"></select>
+          </div>
+          <div class="form-field">
+            <label>分區 / 鄉鎮 *</label>
+            <input id="f-district" required type="text" class="input" placeholder="例：大安・信義區" />
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="form-field">
+            <label>分類</label>
+            <select id="f-category" class="select">
+              <option value="在地人推薦">在地人推薦</option>
+              <option value="在地特色小吃">在地特色小吃</option>
+              <option value="夜市美食">夜市美食</option>
+              <option value="傳統市場美食">傳統市場美食</option>
+              <option value="熱門美食">熱門美食</option>
+              <option value="百年老店">百年老店</option>
+              <option value="咖啡甜點">咖啡甜點</option>
+              <option value="異國料理">異國料理</option>
+              <option value="素食料理">素食料理</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>推薦時段</label>
+            <select id="f-meal" class="select">
+              <option value="午晚餐">午晚餐</option>
+              <option value="早午餐">早午餐</option>
+              <option value="下午茶甜點">下午茶甜點</option>
+              <option value="宵夜夜市">宵夜夜市</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>必點菜色</label>
+          <input id="f-must" type="text" class="input" placeholder="例：滷肉飯、紅燒肉、乾拌麵" />
+        </div>
+        <div class="form-field">
+          <label>地址或備註</label>
+          <input id="f-note" type="text" class="input" placeholder="例：週一公休、建議先訂位" />
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-add" type="button" class="btn-secondary">取消</button>
+          <button type="submit" class="btn-primary">儲存並加入口袋</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- iPhone <-> iPad Sync Modal -->
+  <div id="sync-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">🔄 手機 ↔ iPad 口袋名單同步</h3>
+        <button id="btn-close-sync" type="button" class="link-btn" style="font-size:16px;color:var(--muted);">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+        因為純網頁收藏存在各自裝置的瀏覽器裡，想把手機的收藏／踩點／私房店家同步到 iPad，只要「複製同步碼」傳給自己（LINE／備忘錄），在另一台裝置貼上按「合併匯入」即可！
+      </p>
+      <div class="form-field">
+        <label>本機同步碼</label>
+        <textarea id="sync-code-box" class="input" placeholder="點下方「產生同步碼」或直接貼上另一台裝置的同步碼..."></textarea>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px;">
+        <button id="btn-export-sync" type="button" class="btn-secondary">📤 產生並複製同步碼</button>
+        <button id="btn-import-sync" type="button" class="btn-primary">📥 合併匯入同步碼</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. All 22 Taiwan Counties/Cities Metadata + Geographic Region Map
+    // =========================================================================
+    const REGION_GROUPS = {
+      north:   { label: "北部", cities: ["keelung", "taipei", "newtaipei", "taoyuan", "hsinchucity", "hsinchucounty", "yilan"] },
+      central: { label: "中部", cities: ["miaoli", "taichung", "changhua", "nantou", "yunlin"] },
+      south:   { label: "南部", cities: ["chiayicity", "chiayicounty", "tainan", "kaohsiung", "pingtung"] },
+      east:    { label: "東部", cities: ["hualien", "taitung"] },
+      islands: { label: "離島", cities: ["penghu", "kinmen", "matsu"] }
+    };
+
+    const CITY_ORDER = [
+      ...REGION_GROUPS.north.cities,
+      ...REGION_GROUPS.central.cities,
+      ...REGION_GROUPS.south.cities,
+      ...REGION_GROUPS.east.cities,
+      ...REGION_GROUPS.islands.cities
+    ];
+
+    const CITY_META = {
+      // ==================== 北部 ====================
+      keelung: {
+        name: "基隆市", region: "north", mapBase: "基隆市",
+        subtitle: "雨都海港美食聚集地：廟口夜市、仁愛市場二樓美食天堂、孝三路老店與正濱漁港",
+        districts: ["廟口・仁愛市場", "孝三路・火車站", "正濱・和平島"],
+        strategy: [
+          { icon: "🌅", title: "早餐・孝三路與市場開吃", items: ["孝三路大腸圈、遠東水煎包早上就飄香，搭火車出站走 5 分鐘即達。", "仁愛市場二樓冷氣超涼，早上 10:30 後壽司與鍋燒麵陸續開張。"] },
+          { icon: "🍽️", title: "午晚餐・海港特色小吃", items: ["中午推薦仁愛市場吃生魚片壽司或天天鮮排骨飯（炸排骨配半熟蛋蝦仁）。", "下午順遊正濱漁港彩虹屋，必買剛烤好的手工炭烤吉古拉。"] },
+          { icon: "🌙", title: "夜市・廟口全天候戰區", items: ["基隆廟口從中午一路營業到深夜，鼎邊趖、螃蟹羹、營養三明治、泡泡冰一條街搞定。"] }
+        ]
+      },
+      taipei: {
+        name: "台北市", region: "north", featured: true, mapBase: "台北市",
+        subtitle: "★ 常跑城市深度分區｜依捷運路線與商圈劃分 5 大美食戰區，從百年市場早點到深夜宵夜全包",
+        districts: ["中正・萬華區", "大同・中山區", "大安・信義區", "松山・內湖・南港區", "士林・北投區"],
+        strategy: [
+          { icon: "🌅", title: "早餐・市場搶鮮動線", items: ["中正華山市場（阜杭豆漿）、北投市場（矮仔財滷肉飯）建議 08:30 前到場，避開週末大排長龍。", "大稻埕（賣麵炎仔）與延三（大橋頭米糕）適合早午餐一起攻略，中午前後紅燒肉常售完。"] },
+          { icon: "🍽️", title: "午晚餐・商圈選店策略", items: ["大安永康街、東區與信義區聚餐首選，鼎泰豐與人氣蔬食 CHAO 建議線上抽號或提前訂位。", "松山民生社區炒飯、赤峰街拉麵多有午休時段（14:00–17:00），錯峰排隊體驗更好。"] },
+          { icon: "🌙", title: "夜市・宵夜與公休提醒", items: ["必比登夜市密集度最高：南機場、華西街、寧夏、饒河、臨江（通化）各具強項，一晚鎖定 1 區即可。", "深夜肚子餓直衝萬華 24H 西門麵店或松山陳家涼麵；傳統市場攤位多休週一。"] }
+        ]
+      },
+      newtaipei: {
+        name: "新北市", region: "north", featured: true, mapBase: "新北市",
+        subtitle: "★ 常跑城市深度分區｜依主要生活圈劃分 5 大區：板橋早午餐、三重魯肉飯、中永和、淡水北海岸與山城老街",
+        districts: ["板橋・土城區", "三重・蘆洲・新莊區", "中和・永和區", "淡水・八里・金山區", "新店・三峽・鶯歌・瑞芳"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・在地晨間神店", items: ["板橋（江子翠/新埔）是新北早午餐戰區；傳統系推薦三重今大魯肉飯、中和華新街緬甸早餐。", "淡水文化阿給與板橋黃石市場生炒魷魚越早吃排隊越短。"] },
+          { icon: "🍽️", title: "午晚餐・老街與橋頭美味", items: ["三重蘆洲主攻魯肉飯、豬腳與切仔麵；金山老街必體驗廟口鴨肉「自己端菜找桌」。", "三峽福美軒金牛角現烤最酥香，鶯歌阿婆壽司 24H 隨時都能買上車。"] },
+          { icon: "🌙", title: "夜市・宵夜順遊路線", items: ["永和樂華夜市美食密度超高，鹹食配阿爸の芋圓蔗片冰絕配；板橋則逛南雅夜市。", "永和世界豆漿大王與鶯歌阿婆壽司主打全天候營業，跑夜班或長途開車最穩。"] }
+        ]
+      },
+      taoyuan: {
+        name: "桃園市", region: "north", mapBase: "桃園市",
+        subtitle: "多元族群美食重鎮：中壢忠貞雲南米干、牛肉麵雙雄、桃園老牌壽司蛋糕與大溪豆干老街",
+        districts: ["桃園區", "中壢・平鎮・忠貞", "大溪・龍潭"],
+        strategy: [
+          { icon: "🌅", title: "早餐・忠貞市場雲南味", items: ["中壢/平鎮忠貞市場必吃早午餐「雲南米干」（國旗屋、阿美米干），搭碗豆粉與破酥包超滿足。"] },
+          { icon: "🍽️", title: "午晚餐・老街與牛肉麵", items: ["大溪老街主攻現滷豆干（老阿伯）與手工豆花（賴媽媽），假日建議早點停橋頭停車場。", "中壢火車站/新明市場周邊必吃重口味新明牛肉麵，可免費加湯加麵。"] },
+          { icon: "🌙", title: "夜市・伴手禮順帶", items: ["桃園區伴手禮首推佳樂波士頓派（草莓季最夯）；晚上可逛中壢夜市或桃園觀光夜市。"] }
+        ]
+      },
+      hsinchucity: {
+        name: "新竹市", region: "north", mapBase: "新竹市",
+        subtitle: "打破美食沙漠迷思：城隍廟百年老攤、煙燻鴨香飯、香山炭烤香腸肉圓與在地牛肉麵",
+        districts: ["城隍廟・北區", "東區・清交巨城", "香山・南寮"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・城隍廟一站掃街", items: ["新竹城隍廟周邊步行就能連吃廟口鴨香飯、郭家潤餅、西大發爆漿包與阿城號米粉。"] },
+          { icon: "🍽️", title: "午晚餐・巷弄實力派", items: ["東區推薦段純貞牛肉麵，並順路去東大路福源花生醬創始店掃貨花生醬與蛋捲。", "有開車往南寮/香山方向，鷹王肉圓配碳烤香腸是在地人才懂的內行組合。"] },
+          { icon: "🌙", title: "公休・排隊提醒", items: ["廟口鴨香飯常休週二三，排隊內用速度不算慢；假日巨城周邊車位難停建議善用周邊停車場。"] }
+        ]
+      },
+      hsinchucounty: {
+        name: "新竹縣", region: "north", mapBase: "新竹縣",
+        subtitle: "竹北高質感餐飲聚落 × 新埔粄條、北埔擂茶、關西仙草客庄慢遊美味",
+        districts: ["竹北市", "北埔・內灣", "新埔・關西"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・客庄老街巡禮", items: ["新埔和平街一早就有超多手工粄條老店（日勝飲食店等），配薑絲大腸與粉腸超道地。"] },
+          { icon: "🍽️", title: "午晚餐・竹北聚餐與北埔老街", items: ["竹北光明一路美食餐廳林立，十一街麵食館的葫瓜水餃與滷味最經典；順手買均鎂北海道戚風蛋糕。", "北埔老街吃客家粄條、悶雞，下午坐下來體驗手磨北埔擂茶。"] },
+          { icon: "🌙", title: "順遊・關西必停補給", items: ["下關西交流道必停關西仙草巷吃仙草飯糰/仙草凍，傍晚再買一份關西酥脆臭豆腐。"] }
+        ]
+      },
+      yilan: {
+        name: "宜蘭縣", region: "north", mapBase: "宜蘭縣",
+        subtitle: "台北後花園美食天堂：完整保留參考網站羅東名店，涵蓋宜蘭市、羅東、礁溪、頭城與南方澳",
+        districts: ["羅東鎮", "宜蘭市", "礁溪・頭城", "蘇澳・南方澳"],
+        strategy: [
+          { icon: "🌅", title: "早餐・宜蘭市與羅東搶鮮", items: ["宜蘭市正常鮮肉小籠包建議開門前抽號碼牌；羅東林業園區對面林場肉羹早上就能開吃。"] },
+          { icon: "🍽️", title: "午晚餐・礁溪蔥油餅與南方澳海鮮", items: ["礁溪一路連吃柯氏蔥油餅＋吳記花生捲冰淇淋；頭城必停阿宗芋冰城三球古早味叭噗。", "往南到南方澳漁港必吃現撈海鮮（富美活海鮮等），新鮮又平價。"] },
+          { icon: "🌙", title: "夜市・羅東夜市必排清單", items: ["羅東夜市首推阿灶伯當歸羊肉湯（可搭配臭豆腐），宜蘭市則順買北門綠豆沙牛乳。"] }
+        ]
+      },
+
+      // ==================== 中部 ====================
+      miaoli: {
+        name: "苗栗縣", region: "central", mapBase: "苗栗縣",
+        subtitle: "正宗客家米食王國：苗栗市水晶餃餛飩、三義大碗客家麵、南庄桂花湯圓與苑裡市場秒殺炸雞",
+        districts: ["苗栗市", "三義鄉", "南庄・頭份", "苑裡・通霄"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・苗栗市客家早餐", items: ["苗栗人的經典早餐是「水晶餃＋炒麵＋肉圓」：天雲街江技舊記餛飩與水上人家走路就會到。"] },
+          { icon: "🍽️", title: "午晚餐・三義雙雄與市場神攤", items: ["三義木雕街必吃金榜麵館或賴新魁麵館，超大份量豬頭肉粄條 CP 值驚人。", "海線苑裡市場內的秒殺炸雞一出鍋就搶光，建議早上 10 點前後去卡位。"] },
+          { icon: "🌙", title: "下午茶・南庄老街桂花香", items: ["南庄桂花巷走一圈必吃桂花冰鎮湯圓與手工抹茶冰，山城店家傍晚多半提早打烊。"] }
+        ]
+      },
+      taichung: {
+        name: "台中市", region: "central", featured: true, mapBase: "台中市",
+        subtitle: "★ 常跑城市深度分區｜涵蓋 5 大必吃分區：舊城百年市場、一中北屯、逢甲西屯、公益路餐廳戰區與海線廟東",
+        districts: ["中區・西區", "北區・一中・北屯區", "西屯・逢甲・七期", "南屯・南區・大里", "豐原・清水・海線"],
+        strategy: [
+          { icon: "🌅", title: "早餐・百年市場巡禮", items: ["中區第二市場（王記菜頭粿、山河魯肉飯、嵐肉燥）與第五市場（蚵仔粥）從早餐吃到午餐。", "多數市場名店與富狀元豬腳固定「週一公休」，週一跑台中改攻百貨或逢甲周邊。"] },
+          { icon: "🍽️", title: "午晚餐・燒肉鍋物戰區", items: ["公益路與七期是餐廳門面：屋馬、茶六務必提前 2–4 週訂位；臨時聚餐推輕井澤或刁民酸菜魚。", "開車往北或往海線順吃豐原廟東排骨麵，或清水阿財米糕配華得來鮮果茶。"] },
+          { icon: "🌙", title: "夜市・宵夜分流攻略", items: ["觀光必逛逢甲夜市；在地人最推旱溪夜市（僅二、四、五、六營業）與忠孝夜市。", "大坑老芋仔與一中豐仁冰適合下午避暑解膩。"] }
+        ]
+      },
+      changhua: {
+        name: "彰化縣", region: "central", mapBase: "彰化縣",
+        subtitle: "肉圓與爌肉飯的聖地：彰化市 24H 接力爌肉飯、脆皮/Q皮肉圓、鹿港老街古早味與員林北斗",
+        districts: ["彰化市", "鹿港鎮", "員林・北斗"],
+        strategy: [
+          { icon: "🌅", title: "早餐・彰化人吃爌肉飯開場", items: ["彰化爌肉飯分時段接力：早場吃阿泉爌肉飯，下午吃永成，宵夜衝魚市場爌肉飯！"] },
+          { icon: "🍽️", title: "午晚餐・肉圓大戰與鹿港掃街", items: ["彰化市肉圓兩派：Q軟老牌選阿璋、酥脆外皮選阿三；往南到北斗必吃肉圓生。", "鹿港老街從天后宮一路吃王罔麵線糊、老龍師肉包，順帶牛舌餅與玉珍齋。"] },
+          { icon: "🌙", title: "提醒・早起與排隊撇步", items: ["魚市場爌肉飯傍晚開賣極速完售，想吃要提早卡位；鹿港假日停車可停文開國小或公有停車場。"] }
+        ]
+      },
+      nantou: {
+        name: "南投縣", region: "central", mapBase: "南投縣",
+        subtitle: "山城小鎮美食之旅：埔里小吃鐵三角、日月潭伊達邵原民風味、南投意麵肉圓與竹山廟口",
+        districts: ["埔里鎮", "日月潭・魚池", "南投市・草屯", "竹山・集集"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・埔里與南投市老味", items: ["埔里市區必吃胡國雄古早麵配切仔料，下午接著吃菊肉圓（記得留肉塊加免費大骨高湯！）。"] },
+          { icon: "🍽️", title: "午晚餐・日月潭與竹山必停", items: ["日月潭玄光寺阿婆茶葉蛋＋伊達邵老街小米麻糬、麓司岸邵族風味餐最經典。", "往溪頭/杉林溪必經竹山，連雲宮廟口肉圓與百年米糕是在地超強中繼站。"] },
+          { icon: "🌙", title: "下午茶・埔里甜點伴手禮", items: ["埔里 Feeling18 巧克力工房義式冰淇淋與生吐司超人氣，回程國道六號前順手採買。"] }
+        ]
+      },
+      yunlin: {
+        name: "雲林縣", region: "central", mapBase: "雲林縣",
+        subtitle: "低調超強美食大縣：斗六魷魚嘴羹＆肉圓、北港朝天宮前鴨肉飯雙雄、虎尾與西螺老街",
+        districts: ["斗六市", "北港鎮", "虎尾・西螺"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・北港朝天宮大街", items: ["北港中山路一早就是美食天堂：老受鴨肉飯（迴鄉飯）與福安鴨肉飯各擁死忠粉絲，銅板價超佛心。"] },
+          { icon: "🍽️", title: "午晚餐・斗六與西螺古早味", items: ["斗六必吃全台灣少見的「阿國獅魷魚嘴羹」與吳記肉圓；虎尾必訪阿世香菇肉羹。", "西螺延平老街吃琴連碗粿城，別忘帶一瓶西螺手工純釀醬油回家。"] },
+          { icon: "🌙", title: "夜市・斗六人文夜市", items: ["週二、週六晚間雲林最大「斗六人文觀光夜市」超好逛，美食攤位集中不重複。"] }
+        ]
+      },
+
+      // ==================== 南部 ====================
+      chiayicity: {
+        name: "嘉義市", region: "south", mapBase: "嘉義市",
+        subtitle: "火雞肉飯一級戰區！沙鍋魚頭、御香屋葡萄柚綠、加白醋的嘉義涼麵與文化路夜市",
+        districts: ["東區・文化路周邊", "西區・火車站周邊"],
+        strategy: [
+          { icon: "🌅", title: "早餐・火雞肉飯派系評比", items: ["嘉義從早到晚都能吃火雞肉飯：清晨推劉里長（油蔥派），中午吃民主或阿宏師（雞片飯必點）。"] },
+          { icon: "🍽️", title: "午晚餐・沙鍋魚頭與白醋涼麵", items: ["林聰明沙鍋魚頭建議開門前抽號或用線上預約；下午茶必買源興御香屋葡萄柚綠茶（先打電話訂免排）。", "嘉義涼麵獨門吃法是寬白麵淋麻醬＋美乃滋（嘉義稱白醋），崇文錦魯麵最經典。"] },
+          { icon: "🌙", title: "夜市・文化路越夜越熱鬧", items: ["文化路夜市晚間封街，從郭家雞肉飯、珍珍海產粥吃到豆漿豆花，整條街都是老店。"] }
+        ]
+      },
+      chiayicounty: {
+        name: "嘉義縣", region: "south", mapBase: "嘉義縣",
+        subtitle: "山海雙絕：民雄鵝肉一條街、東石布袋鮮蚵漁港、阿里山奮起湖鐵路便當與檜木甜甜圈",
+        districts: ["民雄鄉", "東石・布袋海線", "奮起湖・阿里山"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・民雄鵝肉＋肉包", items: ["民雄火車站旁鵝肉一條街（民雄鵝肉亭）早上 09:30 就開賣，粉嫩多汁半隻鵝超划算。"] },
+          { icon: "🍽️", title: "午晚餐・海線烤鮮蚵 vs 山線便當", items: ["海線去東石吃修吳氏蚵捲或布袋魚市現烤肥美鮮蚵與蚵仔包。", "上阿里山必停奮起湖，左手鐵路便當、右手剛出爐酥脆百年檜木甜甜圈。"] },
+          { icon: "🌙", title: "伴手禮・鳳梨酥順遊", items: ["民雄旺萊山免費招待一整顆土鳳梨酥配高山茶，順路休息最愜意。"] }
+        ]
+      },
+      tainan: {
+        name: "台南市", region: "south", mapBase: "台南市",
+        subtitle: "台灣美食之都！涵蓋中西區永樂國華、保安海安、安平溫體牛與北區花園夜市 4 大戰區",
+        districts: ["中西區・國華永樂", "中西區・保安海安", "安平區", "北區・東區・夜市"],
+        strategy: [
+          { icon: "🌅", title: "清晨・溫體牛與虱目魚粥", items: ["台南早起鳥專屬：六千牛肉湯清晨排隊、阿憨鹹粥配油條、安平文章牛肉湯全天候好入口。"] },
+          { icon: "🍽️", title: "白天・國華街永樂市場連擊", items: ["國華街三段短短 100 公尺集結富盛號碗粿、金得春捲、阿松割包、邱家小卷米粉，胃容量請保留！"] },
+          { icon: "🌙", title: "夜戰・保安路與大大武花大武花", items: ["傍晚衝保安路吃阿明豬心冬粉、阿鳳浮水魚羹；逛夜市口訣「大大武花大武花」（花園夜市四六日開）。"] }
+        ]
+      },
+      kaohsiung: {
+        name: "高雄市", region: "south", mapBase: "高雄市",
+        subtitle: "港都澎湃美味：鹽埕老街小吃、前金新興早點、左營眷村酸菜鍋瑞豐夜市、旗津海產與岡山羊肉",
+        districts: ["鹽埕・鼓山區", "前金・新興・苓雅", "左營・三民區", "旗津・岡山區"],
+        strategy: [
+          { icon: "🌅", title: "早餐・高雄在地晨間霸主", items: ["前金興隆居爆漿湯包配燒餅、老江紅茶牛奶（24H）配火腿蛋吐司，或南部限定丹丹漢堡吃麵線配炸雞！"] },
+          { icon: "🍽️", title: "午晚餐・鹽埕老味與眷村鍋物", items: ["鹽埕區走路連吃鴨肉珍、港園牛肉麵、北港蔡筒仔米糕；左營必吃劉家酸菜白肉鍋（下午茶時段有半價優惠）。"] },
+          { icon: "🌙", title: "夜市・瑞豐與岡山羊肉爐", items: ["夜市首推左營瑞豐夜市（僅週二四五六日營業）；冬天進補必跑岡山吃德昌溫體羊肉爐。"] }
+        ]
+      },
+      pingtung: {
+        name: "屏東縣", region: "south", mapBase: "屏東縣",
+        subtitle: "國境之南熱情味蕾：東港黑鮪魚華僑市場、潮州燒冷冰、萬巒豬腳、恆春鴨肉冬粉與小琉球",
+        districts: ["屏東市", "潮州・萬巒", "東港・小琉球", "恆春・墾丁"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・屏東市蒸肉圓與肉粽", items: ["屏東肉圓主打清蒸軟嫩（正老牌屏東肉圓），配上一顆料滿到炸的上好肉粽超飽足。"] },
+          { icon: "🍽️", title: "午晚餐・南下墾丁黃金補給線", items: ["走屏鵝公路必停兩大站：東港華僑市場吃厚切生魚片＋旗魚黑輪，或繞去萬巒吃海鴻豬腳＋潮州燒冷冰！"] },
+          { icon: "🌙", title: "恆春・小鎮夜晚排隊名店", items: ["恆春鎮上傍晚必排夥計鴨肉冬粉（煙燻滷味超強），飯後吃碗古早味阿伯綠豆饌退火。"] }
+        ]
+      },
+
+      // ==================== 東部 ====================
+      hualien: {
+        name: "花蓮縣", region: "east", featured: true, mapBase: "花蓮縣",
+        subtitle: "★ 常跑城市深度分區｜沿台九線由北到南切分 4 大區：花蓮市區金三角、吉安新城、壽豐鳳林、光復瑞穗玉里",
+        districts: ["花蓮市區・東大門", "吉安・新城・七星潭", "壽豐・鳳林", "光復・瑞穗・玉里"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・市區與壽豐起跑", items: ["花蓮市區早餐推廟口紅茶、周家蒸餃/公正包子；往南開直接停壽豐早點吃招牌法式吐司。", "吉安慶豐麵店與市區液香扁食建議 11:30 前入座避開中午人潮。"] },
+          { icon: "🍽️", title: "午茶・台九線南下順吃", items: ["北段停新城老街：佳興冰果室檸檬汁＋斜對面短腿阿鹿曲奇；七星潭原野牧場看海喝羊奶咖啡。", "中南段必停：壽豐豐春柴燒甘蔗冰、光復糖廠吃冰、下午衝玉里橋頭臭豆腐。"] },
+          { icon: "🌙", title: "晚餐・東大門與公休注意", items: ["晚上唯一指定東大門夜市，建議 17:30 先拿第一家烤肉號碼牌再逛四大街區。", "名店常見賣完提早收攤或週一～三輪休，出發前務必點地圖確認。"] }
+        ]
+      },
+      taitung: {
+        name: "台東縣", region: "east", mapBase: "台東縣",
+        subtitle: "慢活山海美味：台東市米苔目＆炸雞雙雄、池上米食手工豆皮、關山臭豆腐與東河海線包子",
+        districts: ["台東市區", "池上・關山縱谷", "東河・成功海線"],
+        strategy: [
+          { icon: "🌅", title: "早午餐・池上豆皮與市區米苔目", items: ["縱谷早起必衝池上大池豆皮店看柴燒現撈豆皮；台東市區從榕樹下米苔目展開一天。"] },
+          { icon: "🍽️", title: "午晚餐・台九線 vs 台十一線", items: ["走山線台九：關山市場關山臭豆腐＋池上飯包；走海線台十一：必停東河包子配太平洋海景。"] },
+          { icon: "🌙", title: "下午茶＆宵夜・炸雞與臭豆腐", items: ["台東市區必吃「林家臭豆腐（九層塔配泡菜）」＋台東炸雞雙霸「藍蜻蜓 vs 阿鋐炸雞」！"] }
+        ]
+      },
+
+      // ==================== 離島 ====================
+      penghu: {
+        name: "澎湖縣", region: "islands", mapBase: "澎湖縣",
+        subtitle: "菊島海味全攻略：馬公文康早餐街、郵局口爆量小黃瓜蔥油餅、嫩仙草與北環小管麵線",
+        districts: ["馬公市區", "白沙・西嶼北環"],
+        strategy: [
+          { icon: "🌅", title: "早餐・文康街一條龍", items: ["馬公文康市場（早餐街）必吃鐘記燒餅（干貝蔥蛋口味）配北新橋牛雜湯，太晚去會撲空！"] },
+          { icon: "🍽️", title: "午晚餐・北環騎車順吃", items: ["跑北環必在跨海大橋吃易家仙人掌冰，中午到鯨魚洞旁小萍的店吃超鮮甜小管麵線配免費小魚干醬。"] },
+          { icon: "🌙", title: "下午茶＆晚餐・馬公排隊三寶", items: ["下午 14:00 衝郵局口蔥油餅＋玉冠嫩仙草冰，晚上吃馬路益燒肉飯配臭豆腐最澎湃。"] }
+        ]
+      },
+      kinmen: {
+        name: "金門縣", region: "islands", mapBase: "金門縣",
+        subtitle: "戰地古厝老滋味：無米粒綿密廣東粥配油條、溫體酒糟牛肉、沙美閩式燒餅與山外酒釀湯圓",
+        districts: ["金城老街", "金湖・山外", "沙美・金沙"],
+        strategy: [
+          { icon: "🌅", title: "早餐・廣東粥＋手炸油條", items: ["金門廣東粥熬到「糜狀不見米粒」，金城永春/科記廣東粥必配旁邊和記油條沾著吃！"] },
+          { icon: "🍽️", title: "午晚餐・金門酒糟溫體牛", items: ["吃高粱酒糟長大的金門牛超鮮嫩，良金牧場現沖溫體牛肉麵必吃；下午順買沙美老街閩式燒餅（甜鹹都讚）。"] },
+          { icon: "🌙", title: "甜點・山外百年老店", items: ["到金湖山外必吃談天樓手工芝麻湯圓（配麥芽糖剉冰或熱酒釀），阿兵哥的共同回憶。"] }
+        ]
+      },
+      matsu: {
+        name: "連江縣（馬祖）", region: "islands", mapBase: "連江縣馬祖",
+        subtitle: "閩東風味跳島美食：南竿獅子市場鼎邊糊、濃郁老酒麵線、紅糟料理與北竿黃金魚麵",
+        districts: ["南竿鄉", "北竿鄉"],
+        strategy: [
+          { icon: "🌅", title: "早餐・南竿介壽獅子市場", items: ["南竿必早起逛二樓獅子市場，吃阿妹的店現做魚湯鼎邊糊＋燕餃湯，約 09:30 就可能賣完！"] },
+          { icon: "🍽️", title: "午晚餐・老酒麵線與紅糟全餐", items: ["南竿萬家香吃招牌狗麵（手工棍麵）配餛飩，馬港大眾飲食店必點老酒麵線、淡菜與紅糟炒飯。"] },
+          { icon: "🌙", title: "跳島・北竿必吃老店", items: ["搭船到北竿芹壁/塘岐必吃鏡沃小吃部濃香老酒麵線與阿婆手工馬祖魚麵（還可買乾魚麵當伴手禮）。"] }
+        ]
+      }
+    };
+
+    const ALL_TAIWAN_STRATEGY = [
+      {
+        icon: "🗺️",
+        title: "常跑四城 vs 環台用法",
+        items: [
+          "上方「常跑四城」一鍵直達台北/新北/台中/花蓮深度分區；「全台 22 縣市」依北中南東離島快速切換任何縣市。",
+          "在「全台總覽」模式可直接輸入關鍵字（例如：臭豆腐、牛肉麵、米糕、芋圓）跨 22 縣市一次比對！"
+        ]
+      },
+      {
+        icon: "📅",
+        title: "全台通用公休避雷法則",
+        items: [
+          "傳統市場攤位、米其林必比登老店最常在「週一」公休；觀光老街與花東名店常見週二或週三公休。",
+          "夜市營業日務必確認：台中旱溪（二四五六）、台南花園（四六日）、高雄瑞豐（二四五六日）。"
+        ]
+      },
+      {
+        icon: "⭐",
+        title: "打造專屬環台美食地圖",
+        items: [
+          "隨時點擊卡片「☆ 收藏」加入口袋名單，吃過點「○ 踩點」記錄進度，還能一鍵複製清單貼到 LINE 群組。"
+        ]
+      }
+    ];
+
+    const RADAR_CATEGORIES = [
+      { label: "夜市美食", icon: "🏮", query: "夜市美食" },
+      { label: "傳統市場美食", icon: "🥬", query: "傳統市場美食" },
+      { label: "熱門美食", icon: "🔥", query: "熱門美食" },
+      { label: "在地特色小吃", icon: "🍜", query: "在地特色小吃" },
+      { label: "在地人推薦", icon: "👍", query: "在地人推薦美食" },
+      { label: "百年老店", icon: "🏛️", query: "百年老店美食" },
+      { label: "咖啡甜點", icon: "☕", query: "咖啡甜點" },
+      { label: "異國料理", icon: "🌍", query: "異國料理" },
+      { label: "素食料理", icon: "🥗", query: "素食料理" },
+      { label: "必比登推薦", icon: "🏆", query: "米其林必比登" }
+    ];
+
+    // =========================================================================
+    // 2. Curated Food Database — ALL 22 Counties/Cities of Taiwan (215+ Spots)
+    // =========================================================================
+    const BASE_SPOTS = [
+      // ==================== 基隆市 (6) ====================
+      { id: "kl-01", city: "keelung", district: "廟口・仁愛市場", area: "基隆廟口夜市", name: "廟口夜市經典三寶（天一香・螃蟹羹・營養三明治）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "基隆市仁愛區仁三路（廟口夜市）", must: "天一香肉羹魯肉飯、吳記螃蟹羹油飯、現炸營養三明治", note: "全台密度最高的美食一條街，中午就陸續開攤，一路吃到半夜。" },
+      { id: "kl-02", city: "keelung", district: "廟口・仁愛市場", area: "仁愛市場二樓", name: "仁愛市場二樓（峰壽司＆鍋燒麵＆水餃）", category: "傳統市場美食", meal: "午晚餐", price: "$$", address: "基隆市仁愛區愛三路21號2樓", must: "握壽司生魚片、林家三鮮水餃、大麵炒", note: "基隆人吹冷氣吃美食的秘密基地，漁港直送生魚片CP值超高，週一多攤休。" },
+      { id: "kl-03", city: "keelung", district: "孝三路・火車站", area: "孝三路商圈", name: "孝三路大腸圈（老牌）", category: "在地特色小吃", meal: "早午餐", price: "$", address: "基隆市仁愛區孝三路99巷3號", must: "手工糯米大腸圈、吉古拉、豬肺/豬心切料", note: "巷弄排隊名店，真豬腸灌糯米口感Q香，淋甜辣醬配滿滿黑白切，週一公休。" },
+      { id: "kl-04", city: "keelung", district: "孝三路・火車站", area: "孝三路商圈", name: "天天鮮排骨飯", category: "熱門美食", meal: "午晚餐", price: "$", address: "基隆市仁愛區孝三路42巷4號", must: "排骨蝦仁飯（加半熟荷包蛋）、蛤蜊湯", note: "藏在巷內的超高人氣台式炸物飯，戳破半熟蛋拌高麗菜與酥炸排骨超邪惡。" },
+      { id: "kl-05", city: "keelung", district: "孝三路・火車站", area: "基隆火車站旁", name: "遠東賴家水煎包", category: "在地人推薦", meal: "早午餐", price: "$", address: "基隆市仁愛區忠三路91號", must: "高麗菜肉包、鮮肉包、韭菜包", note: "銅板價巨無霸水煎包！早上 05:30 開賣，外皮煎得金黃酥脆、內餡飽滿，週三休。" },
+      { id: "kl-06", city: "keelung", district: "正濱・和平島", area: "正濱漁港", name: "手工炭烤吉古拉", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "基隆市中正區正濱路27號", must: "現烤炭香手工吉古拉（魚漿竹輪）", note: "基隆獨有海味小吃！新鮮鯊魚漿裹鐵棒現場炭烤，趁熱吃鮮甜彈牙，賣完即收。" },
+
+      // ==================== 台北市 (25) ====================
+      { id: "tp-01", city: "taipei", district: "中正・萬華區", area: "西門町", name: "西門麵店", category: "在地人推薦", meal: "宵夜夜市", price: "$", address: "台北市萬華區內江街41號", must: "銷魂豬腳飯、蛋包滷肉飯、極脆涼麵", note: "開業超過60年老字號，幾乎24小時營業（週日清晨/週一休段請查地圖），宵夜首選。" },
+      { id: "tp-02", city: "taipei", district: "中正・萬華區", area: "善導寺・華山市場", name: "阜杭豆漿", category: "傳統市場美食", meal: "早午餐", price: "$", address: "台北市中正區忠孝東路一段108號2樓", must: "厚餅夾蛋、鹹豆漿、焦糖甜餅", note: "米其林必比登常客，翻桌算快但週末排隊人龍長，建議平日 08:30 前到，週一公休。" },
+      { id: "tp-03", city: "taipei", district: "中正・萬華區", area: "華西街夜市", name: "小王煮瓜", category: "夜市美食", meal: "午晚餐", price: "$", address: "台北市萬華區華西街17之4號", must: "黑金滷肉飯、清湯瓜仔肉", note: "米其林必比登推薦，滷肉飯油亮噴香不死鹹，搭清甜瓜仔肉湯最經典，週二公休。" },
+      { id: "tp-04", city: "taipei", district: "中正・萬華區", area: "南機場夜市", name: "山內雞肉", category: "夜市美食", meal: "午晚餐", price: "$", address: "台北市中正區中華路二段307巷20-3號", must: "山內雞肉飯、當歸清湯", note: "南機場夜市入口必吃必比登，雞肉彈嫩帶淡淡醬香，高CP值，週六公休。" },
+      { id: "tp-05", city: "taipei", district: "中正・萬華區", area: "中正紀念堂・南門", name: "金峰魯肉飯", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "台北市中正區羅斯福路一段10號", must: "魯肉飯、鼎邊趖、苦瓜排骨湯", note: "台北經典老牌魯肉飯，肥瘦比例剛好、上菜極快，逛南門市場必順吃。" },
+
+      { id: "tp-06", city: "taipei", district: "大同・中山區", area: "大稻埕・大橋頭", name: "賣麵炎仔（金泉小吃店）", category: "百年老店", meal: "早午餐", price: "$", address: "台北市大同區安西街106號", must: "現炸紅燒肉、切仔乾麵、鯊魚煙", note: "近90年老店、米其林必比登！紅燒肉酥香不膩必點，中午前後熱門切料易售完。" },
+      { id: "tp-07", city: "taipei", district: "大同・中山區", area: "寧夏夜市", name: "劉芋仔蛋黃芋餅", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台北市大同區寧夏路（寧夏夜市91攤）", must: "蛋黃芋餅、香酥芋丸", note: "寧夏夜市排隊王者、必比登推薦，現炸甲仙芋泥包肉鬆鹹蛋黃，趁熱咬下最酥。" },
+      { id: "tp-08", city: "taipei", district: "大同・中山區", area: "延三夜市", name: "大橋頭老牌筒仔米糕", category: "在地特色小吃", meal: "早午餐", price: "$", address: "台北市大同區延平北路三段41號", must: "筒仔米糕（可挑肥/瘦）、豬肝湯", note: "必比登老店，自製海山醬與蘿蔔辣椒醬靈魂加分，早上 06:00 就開賣。" },
+      { id: "tp-09", city: "taipei", district: "大同・中山區", area: "雙連站", name: "雙連圓仔湯", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "台北市大同區民生西路136號", must: "花生/芝麻燒麻糬、綜合圓仔冰", note: "在地超過一甲子甜品老店，油泡燒麻糬外軟Q內綿密不黏牙，週一公休。" },
+      { id: "tp-10", city: "taipei", district: "大同・中山區", area: "中山站・赤峰街", name: "隱家拉麵（赤峰店）", category: "異國料理", meal: "午晚餐", price: "$$", address: "台北市大同區南京西路25巷28號", must: "黃金雞湯拉麵、豪華叉燒拼盤", note: "赤峰街超高人氣拉麵，雞白湯香醇不膩、免費加麵一球，餐期建議提早排隊。" },
+
+      { id: "tp-11", city: "taipei", district: "大安・信義區", area: "永康商圈・東門", name: "鼎泰豐（新生店）", category: "熱門美食", meal: "午晚餐", price: "$$$", address: "台北市大安區信義路二段277號", must: "小籠包、排骨蛋炒飯、紅油抄手", note: "品質與服務天花板，信義區 101 亦有分店，建議先查候位時間或早點抽號。" },
+      { id: "tp-12", city: "taipei", district: "大安・信義區", area: "永康街", name: "永康牛肉麵", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "台北市大安區金山南路二段31巷17號", must: "紅燒半筋半肉麵、粉蒸排骨", note: "川味豆瓣濃郁湯頭搭軟嫩牛筋，老饕還會加點一籠粉蒸排骨或粉蒸肥腸。" },
+      { id: "tp-13", city: "taipei", district: "大安・信義區", area: "通化・臨江街夜市", name: "御品元冰火湯圓", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台北市大安區通化街39巷50弄31號", must: "桂花綜合湯圓（冰）、酒釀加蛋", note: "必比登推薦！熱湯圓放手工刨冰上冷熱交織，吃完湯圓可免費加桂花蜜與檸檬汁。" },
+      { id: "tp-14", city: "taipei", district: "大安・信義區", area: "信義區・吳興街", name: "穆記牛肉麵", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "台北市信義區吳興街239號", must: "清燉牛肉麵、斤餅包牛肉", note: "信義區老字號，手工現烙斤餅外酥層次多，夾入滷牛腱、大蔥與甜麵醬必吃。" },
+      { id: "tp-15", city: "taipei", district: "大安・信義區", area: "東區・忠孝復興", name: "CHAO 炒炒新亞洲蔬食", category: "素食料理", meal: "午晚餐", price: "$$", address: "台北市大安區大安路一段52巷21號", must: "宮保皮蛋、銷魂臭豆腐、鐵板黑椒猴頭菇", note: "東區時髦蔬食熱炒，鑊氣十足連無肉不歡者都驚豔，聚餐務必先訂位。" },
+
+      { id: "tp-16", city: "taipei", district: "松山・內湖・南港區", area: "饒河街夜市", name: "福州世祖胡椒餅", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台北市松山區饒河街249號", must: "現烤炭香胡椒餅", note: "饒河夜市慈祐宮牌樓口必比登名店，貼爐現烤餅皮香脆、蔥肉內餡爆汁小心燙口。" },
+      { id: "tp-17", city: "taipei", district: "松山・內湖・南港區", area: "饒河街夜市", name: "陳董藥燉排骨", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台北市松山區饒河街160號前", must: "藥燉排骨、魯肉飯", note: "必比登推薦，湯頭清甜溫潤無中藥苦味，秋冬晚上喝一碗全身暖呼呼。" },
+      { id: "tp-18", city: "taipei", district: "松山・內湖・南港區", area: "南京三民", name: "陳家涼麵", category: "在地特色小吃", meal: "宵夜夜市", price: "$", address: "台北市松山區南京東路五段123巷29號", must: "麻醬涼麵、三合一湯（味噌+貢丸+蛋花）", note: "台北宵夜傳奇老店，半夜依然客滿，蒜香麻醬涼麵配熱騰騰三合一湯最對味。" },
+      { id: "tp-19", city: "taipei", district: "松山・內湖・南港區", area: "民生社區", name: "民生炒飯專賣店", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "台北市松山區民生東路五段27巷", must: "牛肉蛋炒飯、鹹魚雞粒炒飯", note: "曾奪全台炒飯冠軍，鍋氣十足粒粒分明，強烈建議提早電話預訂免久等，週日休。" },
+      { id: "tp-20", city: "taipei", district: "松山・內湖・南港區", area: "內湖737巷", name: "內湖737巷美食（居和熹湯包＆豬大郎）", category: "夜市美食", meal: "午晚餐", price: "$", address: "台北市內湖區內湖路一段737巷", must: "鮮肉湯包、蒸餃、巨無霸豬血糕", note: "內湖上班族下班覓食天堂，一條巷子從湯包、炸雞到豬血糕一次集滿。" },
+
+      { id: "tp-21", city: "taipei", district: "士林・北投區", area: "北投市場", name: "矮仔財滷肉飯", category: "傳統市場美食", meal: "早午餐", price: "$", address: "台北市北投區磺港路33號（北投中繼市場D433攤）", must: "滷肉飯、紅燒蹄膀、大腸頭", note: "台北頂級黑金滷肉飯代表，膠質黏嘴香醇，一早排隊賣完即收，週一四公休。" },
+      { id: "tp-22", city: "taipei", district: "士林・北投區", area: "北投市場周邊", name: "高記茶莊", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "台北市北投區清江路25巷54號", must: "無憂茶（烏龍綠）、桑椹茶", note: "北投超強袋裝茶飲霸主，大杯便宜又解膩，買一杯配市場小吃剛剛好。" },
+      { id: "tp-23", city: "taipei", district: "士林・北投區", area: "士林夜市", name: "海友十全排骨", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台北市士林區大東路49號", must: "十全藥燉排骨、羊肋排", note: "必比登連年推薦，15種中藥熬煮湯頭甘美，排骨沾特製豆瓣醬超下飯。" },
+      { id: "tp-24", city: "taipei", district: "士林・北投區", area: "士林夜市", name: "鍾記原上海生煎包", category: "夜市美食", meal: "午晚餐", price: "$", address: "台北市士林區小東街38號", must: "高麗菜包、鮮肉包", note: "必比登推薦，老麵發酵外皮Q彈、底部煎得金黃酥脆，高麗菜清甜脆口。" },
+      { id: "tp-25", city: "taipei", district: "士林・北投區", area: "天母", name: "女娘的店", category: "熱門美食", meal: "午晚餐", price: "$$$", address: "台北市士林區天母東路97號", must: "古早味烘肉、菜脯蛋、芋頭米粉鍋", note: "必比登台菜老店，復古農家風情，適合多人聚餐，建議先訂位，週一公休。" },
+
+      // ==================== 新北市 (20) ====================
+      { id: "nt-01", city: "newtaipei", district: "板橋・土城區", area: "江子翠・板橋站", name: "好初早餐（二二店/一店）", category: "熱門美食", meal: "早午餐", price: "$$", address: "新北市板橋區建國街118號", must: "嫩燒豬厚押餅、一拳排骨三明治、鹹鹹紅茶", note: "板橋早午餐始祖，台西創意餐點選擇多，假日熱門建議避開 10 點尖峰。" },
+      { id: "nt-02", city: "newtaipei", district: "板橋・土城區", area: "新埔站", name: "油庫口蚵仔麵線（文化總店）", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "新北市板橋區文化路一段188巷44號", must: "綜合大腸蚵仔麵線、現烤炭烤香腸", note: "板橋人共同記憶，內行標準點法就是「一碗麵線配一支炭烤香腸＋蒜頭」。" },
+      { id: "nt-03", city: "newtaipei", district: "板橋・土城區", area: "府中・黃石市場", name: "高記生炒魷魚", category: "傳統市場美食", meal: "午晚餐", price: "$", address: "新北市板橋區宮口街28號", must: "生炒魷魚羹、綜合炸蘿蔔糕/糯米腸/芋粿Q", note: "黃石市場超強銅板排隊店，酸甜脆彈魷魚羹配滿盤現炸三寶超滿足，週一休。" },
+      { id: "nt-04", city: "newtaipei", district: "板橋・土城區", area: "南雅夜市", name: "板橋小籠包（南雅夜市）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "新北市板橋區南雅南路一段79號", must: "爆漿小籠包、酥脆臭豆腐", note: "南雅夜市人氣老字號，逛完府中商圈來吃熱呼呼爆漿湯包配臭豆腐超過癮。" },
+
+      { id: "nt-05", city: "newtaipei", district: "三重・蘆洲・新莊區", area: "三重菜寮", name: "今大魯肉飯", category: "在地人推薦", meal: "早午餐", price: "$", address: "新北市三重區大仁街40號", must: "魯肉飯、滷吳郭魚、竹筍排骨湯", note: "三重五大魯肉飯霸主！06:30 開賣，肥瘦適中帶滿滿黏嘴膠質，湯品料多實在。" },
+      { id: "nt-06", city: "newtaipei", district: "三重・蘆洲・新莊區", area: "三重正義北", name: "五燈獎豬腳魯肉飯", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "新北市三重區自強路一段119號", must: "滷豬腳中段、魯肉飯、滷白菜", note: "偏甜南部滷汁香氣迷人，豬皮滷到Q嫩入味，三重必吃經典代表。" },
+      { id: "nt-07", city: "newtaipei", district: "三重・蘆洲・新莊區", area: "蘆洲廟口", name: "添丁切仔麵", category: "在地人推薦", meal: "午晚餐", price: "$", address: "新北市蘆洲區得勝街22號", must: "切仔麵、紅燒肉、嘴邊肉、粉肝", note: "蘆洲切仔麵名店，清甜大骨湯搭油蔥香，黑白切品項齊全且乾淨新鮮。" },
+      { id: "nt-08", city: "newtaipei", district: "三重・蘆洲・新莊區", area: "新莊新泰路", name: "阿忠牛肉麵", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "新北市新莊區新泰路82號", must: "半筋半肉牛肉麵、手工水餃", note: "新莊30多年老字號，牛大骨慢火熬煮湯頭濃郁甘甜，牛肉大塊軟嫩。" },
+
+      { id: "nt-09", city: "newtaipei", district: "中和・永和區", area: "頂溪站", name: "世界豆漿大王（永和創始店）", category: "百年老店", meal: "宵夜夜市", price: "$", address: "新北市永和區永和路二段284號", must: "招牌焦香豆漿、燒餅油條、蘿蔔絲蛋餅", note: "永和豆漿發源名店，獨特炭焙焦香味豆漿 24 小時供應，宵夜早餐都方便。" },
+      { id: "nt-10", city: "newtaipei", district: "中和・永和區", area: "樂華夜市", name: "阿爸の芋圓", category: "咖啡甜點", meal: "宵夜夜市", price: "$", address: "新北市永和區保平路18巷1號", must: "招牌芋見泥蔗片冰", note: "獨創炭燒焦香「蔗片冰」入口即化，鋪滿綿密芋泥、芋圓與白玉湯圓，樂華必吃。" },
+      { id: "nt-11", city: "newtaipei", district: "中和・永和區", area: "南勢角・華新街", name: "阿薇緬甸小吃店", category: "異國料理", meal: "早午餐", price: "$", address: "新北市中和區華新街27號", must: "魚湯麵、金山麵、破酥包", note: "中和緬甸街人氣王，道地南洋香料早餐風味超特別，中午過後常賣完，週一休。" },
+      { id: "nt-12", city: "newtaipei", district: "中和・永和區", area: "四號公園周邊", name: "智光乾拌麵", category: "在地人推薦", meal: "午晚餐", price: "$", address: "新北市永和區安樂路428號", must: "招牌乾拌麵、綜合湯、滷味切盤", note: "中永和在地超人氣排隊麵店，Q彈白麵淋烏醋與秘製辣油超開胃，週四公休。" },
+
+      { id: "nt-13", city: "newtaipei", district: "淡水・八里・金山區", area: "淡水真理街", name: "文化阿給", category: "在地特色小吃", meal: "早午餐", price: "$", address: "新北市淡水區真理街6-4號", must: "周杰倫套餐（阿給＋魚丸湯＋包子）", note: "真理街老店，油豆腐塞滿冬粉再封魚漿淋甜辣醬，建議中午前來吃免大排。" },
+      { id: "nt-14", city: "newtaipei", district: "淡水・八里・金山區", area: "淡水老街尾段", name: "黑殿飯店（創始店）", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "新北市淡水區中正路一段62巷8號", must: "帶骨豬排飯、大滷湯、銀芽豆皮捲", note: "淡水在地經典排骨飯，古早味豆干酸菜肉燥醬配厚實炸排骨，停車相對好找。" },
+      { id: "nt-15", city: "newtaipei", district: "淡水・八里・金山區", area: "金山老街", name: "金包里鴨肉（金山廟口鴨肉）", category: "熱門美食", meal: "午晚餐", price: "$$", address: "新北市金山區金包里街104號", must: "現切鴨肉、炒麵、桂竹筍、炒海瓜子", note: "北海岸必體驗「廟口自己端菜、跨街找座位」，適合親友出遊合菜超澎湃。" },
+      { id: "nt-16", city: "newtaipei", district: "淡水・八里・金山區", area: "八里渡船頭", name: "姊妹雙胞胎", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "新北市八里區渡船頭街25號", must: "現炸雙胞胎、芋頭餅、甜甜圈", note: "八里老街排隊地標，剛起鍋外皮酥脆內部鬆軟帶麵香，搭渡輪順手買剛剛好。" },
+
+      { id: "nt-17", city: "newtaipei", district: "新店・三峽・鶯歌・瑞芳", area: "新店光明街", name: "勇伯米粉湯", category: "在地人推薦", meal: "早午餐", price: "$", address: "新北市新店區光明街57號", must: "粗米粉湯、豬肺/嘴邊肉/肝連黑白切", note: "新店光明街在地老字號，大骨湯清甜可續湯，黑白切平價澎湃，週一公休。" },
+      { id: "nt-18", city: "newtaipei", district: "新店・三峽・鶯歌・瑞芳", area: "三峽老街", name: "福美軒餅舖（金牛角創始店）", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "新北市三峽區信義街25號", must: "原味現烤金牛角", note: "三峽金牛角始祖，只賣經典原味，剛出爐兩端牛角酥香脆口，週一二公休。" },
+      { id: "nt-19", city: "newtaipei", district: "新店・三峽・鶯歌・瑞芳", area: "鶯歌老街周邊", name: "阿婆壽司（鶯歌總店）", category: "在地特色小吃", meal: "早午餐", price: "$", address: "新北市鶯歌區中正一路63號", must: "大綜合壽司、茶碗蒸、關東煮、味噌湯", note: "鶯歌24小時超佛心名店，銅板價就能吃得超飽，開車路過隨時可補給。" },
+      { id: "nt-20", city: "newtaipei", district: "新店・三峽・鶯歌・瑞芳", area: "九份老街", name: "阿柑姨芋圓", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "新北市瑞芳區豎崎路5號", must: "綜合芋圓（冰/熱紅豆湯）", note: "九份老街高點無敵山海景觀座位，手工芋圓與地瓜圓咬得到真實顆粒感。" },
+
+      // ==================== 桃園市 (7) ====================
+      { id: "ty-01", city: "taoyuan", district: "中壢・平鎮・忠貞", area: "忠貞市場", name: "國旗屋米干", category: "異國料理", meal: "早午餐", price: "$", address: "桃園市中壢區龍平路215號", must: "綜合米干（豬肝/肉片/蛋包）、大薄片、豌豆粉", note: "忠貞新村眷村雲南美食代表，滿滿國旗海超好拍，湯頭溫潤順口，週四公休。" },
+      { id: "ty-02", city: "taoyuan", district: "中壢・平鎮・忠貞", area: "忠貞商圈", name: "阿美米干1981", category: "異國料理", meal: "午晚餐", price: "$$", address: "桃園市平鎮區中山路142號", must: "招牌阿美米干、破酥包、月亮蝦餅", note: "忠貞人氣名店，用餐空間文青舒適，適合帶家人朋友體驗滇緬料理。" },
+      { id: "ty-03", city: "taoyuan", district: "中壢・平鎮・忠貞", area: "中壢新明市場", name: "永川牛肉麵（中壢新明老牌）", category: "在地人推薦", meal: "宵夜夜市", price: "$$", address: "桃園市中壢區民權路61-1號", must: "川味紅燒牛肉麵（可免費加湯加麵）", note: "24小時營業的中壢牛肉麵傳奇！重口味川味湯頭配大塊軟嫩牛腱，宵夜首選。" },
+      { id: "ty-04", city: "taoyuan", district: "桃園區", area: "桃園夜市周邊", name: "老賊壽司", category: "在地人推薦", meal: "早午餐", price: "$", address: "桃園市桃園區中正路328號", must: "百花壽司、起司/蒲燒鯛魚壽司、茶碗蒸", note: "桃園超過30種口味的平價壽司霸主，一盒銅板價就能吃超飽，週一公休。" },
+      { id: "ty-05", city: "taoyuan", district: "桃園區", area: "桃園市區", name: "佳樂精緻蛋糕專賣店", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "桃園市桃園區民生路124號", must: "原味波士頓派、草莓波士頓派（冬季限定）", note: "桃園最強伴手禮！綿密戚風搭厚實不膩鮮奶油，灑滿香濃奶粉超經典。" },
+      { id: "ty-06", city: "taoyuan", district: "大溪・龍潭", area: "大溪老街", name: "老阿伯現滷豆干", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "桃園市大溪區中正路37號", must: "全套現滷豆干（百頁/黃金蛋/素雞/豆干）", note: "大溪老街人氣王，獨門滷汁熬得超入味，淋上蒜蓉辣椒醬越吃越涮嘴。" },
+      { id: "ty-07", city: "taoyuan", district: "大溪・龍潭", area: "大溪老街", name: "賴媽媽傳統豆花", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "桃園市大溪區登龍路12號", must: "三色豆花/傳統豆花（必選Q圓＋大豆）", note: "大溪必吃古早味甜點，手工Q圓彈牙、糖水清甜不死甜，逛老街必坐下吃一碗。" },
+
+      // ==================== 新竹市 (6) ====================
+      { id: "hcc-01", city: "hsinchucity", district: "城隍廟・北區", area: "城隍廟商圈", name: "廟口鴨香飯", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "新竹市北區中山路142號", must: "鴨香飯（必加半熟荷包蛋）、炒鴨血", note: "新竹必吃第一名！煙燻鴨肉配香噴噴鴨油白飯與胡椒粉，拌蛋黃超邪惡，週二三休。" },
+      { id: "hcc-02", city: "hsinchucity", district: "城隍廟・北區", area: "城隍廟商圈", name: "西大發爆漿城隍包", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "新竹市北區長安街3號", must: "爆漿黑糖包、珍珠奶茶包、城隍梅干扣肉包", note: "城隍廟口排隊名店，咬開熱騰騰黑糖漿小心滴滿手，買回當早餐也讚。" },
+      { id: "hcc-03", city: "hsinchucity", district: "城隍廟・北區", area: "城隍廟內", name: "郭家潤餅＆阿城號米粉", category: "百年老店", meal: "早午餐", price: "$", address: "新竹市北區中山路75號（城隍廟內）", must: "百年潤餅、炒新竹米粉、肉圓＋貢丸湯", note: "走進城隍廟一次收集百年老攤！現做潤餅爽口酥脆，配炒米粉貢丸湯最道地。" },
+      { id: "hcc-04", city: "hsinchucity", district: "東區・清交巨城", area: "東大路", name: "福源花生醬（創始老店）", category: "熱門美食", meal: "下午茶甜點", price: "$$", address: "新竹市東區東大路一段155號", must: "顆粒/滑順花生醬、花生醬蛋捲", note: "全台最香濃手工花生醬始祖！香醇無添加，來新竹沒帶兩罐回去會後悔。" },
+      { id: "hcc-05", city: "hsinchucity", district: "東區・清交巨城", area: "北區/東區", name: "段純貞牛肉麵（創始店）", category: "熱門美食", meal: "午晚餐", price: "$$", address: "新竹市北區武陵路96號", must: "老火鍋麻辣牛肉麵、燉番茄牛肉麵、滷味切盤", note: "從新竹紅遍全台的川味名店，花椒牛油香氣濃郁、手工寬麵超彈牙。" },
+      { id: "hcc-06", city: "hsinchucity", district: "香山・南寮", area: "空軍基地旁", name: "鷹王肉圓", category: "在地人推薦", meal: "下午茶甜點", price: "$", address: "新竹市香山區延平路二段350號", must: "紅糟肉圓、現烤蒜味香腸、骨仔肉湯", note: "新竹在地人激推神店！一套「紅糟炸肉圓＋炭烤香腸＋魚羹湯」超完美，週三休。" },
+
+      // ==================== 新竹縣 (6) ====================
+      { id: "hco-01", city: "hsinchucounty", district: "竹北市", area: "光明一路美食街", name: "十一街麵食館", category: "熱門美食", meal: "午晚餐", price: "$$", address: "新竹縣竹北市光明一路275號", must: "葫瓜水餃、眷村現切滷味、酸辣湯", note: "竹北屹立不搖的人氣麵食名店，招牌爽脆葫瓜水餃與大盤滷味聚餐必點。" },
+      { id: "hco-02", city: "hsinchucounty", district: "竹北市", area: "竹北市區", name: "均鎂糕餅（北海道戚風蛋糕）", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "新竹縣竹北市文平路302號", must: "冰心北海道戚風蛋糕", note: "竹北團購傳奇甜點，蓬鬆蛋糕體灌滿冰涼卡士達鮮奶油，冰過更好吃。" },
+      { id: "hco-03", city: "hsinchucounty", district: "北埔・內灣", area: "北埔老街", name: "老街粄條", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "新竹縣北埔鄉廟前街31號", must: "客家炒粄條、薑絲大腸、客家小炒", note: "慈天宮旁超人氣老屋餐廳，古早味氛圍濃厚，炒粄條鑊氣十足，週三公休。" },
+      { id: "hco-04", city: "hsinchucounty", district: "北埔・內灣", area: "北埔老街", name: "三十九號北埔擂茶", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "新竹縣北埔鄉廟前街39號", must: "DIY客庄擂茶、招牌擂茶冰沙", note: "北埔老街創始擂茶店，不想手磨也可以直接點冰涼香濃的招牌擂茶冰沙配麻糬。" },
+      { id: "hco-05", city: "hsinchucounty", district: "新埔・關西", area: "新埔老街", name: "日勝飲食店", category: "百年老店", meal: "午晚餐", price: "$$", address: "新竹縣新埔鎮和平街68號", must: "客家乾炒粄條、薑絲炒大腸、白斬土雞", note: "蔣經國先生曾多次造訪的新埔老字號客家菜，手工純米粄條滑嫩有米香。" },
+      { id: "hco-06", city: "hsinchucounty", district: "新埔・關西", area: "關西市區", name: "關西仙草巷＆關西臭豆腐", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "新竹縣關西鎮中興路14號 / 光復路4號", must: "仙草膠質丁、仙草飯糰、現炸酥脆臭豆腐", note: "全台仙草故鄉必訪！吃完清爽回甘仙草冰，傍晚再去排超香酥關西臭豆腐。" },
+
+      // ==================== 宜蘭縣 (8) ====================
+      { id: "yl-01", city: "yilan", district: "羅東鎮", area: "羅東林業文化園區旁", name: "林場肉羹", category: "在地特色小吃", meal: "早午餐", price: "$", address: "宜蘭縣羅東鎮中正北路109號", must: "招牌肉羹湯、肉羹麵/粿仔", note: "★ 參考網站收錄名店｜赤肉條紮實滑嫩、羹湯清甜帶蒜香，早上就開賣，週三休。" },
+      { id: "yl-02", city: "yilan", district: "羅東鎮", area: "羅東夜市", name: "阿灶伯當歸羊肉湯", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "宜蘭縣羅東鎮民權路（羅東夜市1094號攤）", must: "當歸羊肉湯、沙茶炒羊肉、臭豆腐", note: "★ 參考網站收錄名店｜羅東夜市超人氣必排攤位，當歸湯甘甜羊肉份量大方，週三休。" },
+      { id: "yl-03", city: "yilan", district: "宜蘭市", area: "宜蘭市區", name: "正常鮮肉小籠包", category: "在地人推薦", meal: "早午餐", price: "$", address: "宜蘭縣宜蘭市泰山路25-1號", must: "三星蔥鮮肉小籠湯包、酸辣湯", note: "皮薄爆汁充滿宜蘭三星蔥香，現場現包現蒸，建議先領號碼牌，週一公休。" },
+      { id: "yl-04", city: "yilan", district: "宜蘭市", area: "舊城北路", name: "北門綠豆沙牛乳大王", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "宜蘭縣宜蘭市中山路三段208號", must: "綠豆沙牛乳、芋頭沙牛乳、木瓜牛乳", note: "宜蘭排隊飲料傳奇！綿密細緻綠豆沙搭濃醇鮮奶香滑順口，週日一二常公休。" },
+      { id: "yl-05", city: "yilan", district: "礁溪・頭城", area: "礁溪市區", name: "柯氏蔥油餅", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "宜蘭縣礁溪鄉礁溪路四段128號", must: "加蛋半炸蔥油餅（刷招牌甜辣醬）", note: "礁溪必吃地標！油鍋膨鬆炸到外酥內軟Q，塞滿滿三星蔥花超香，週三休。" },
+      { id: "yl-06", city: "yilan", district: "礁溪・頭城", area: "礁溪市區", name: "吳記花生捲冰淇淋", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "宜蘭縣礁溪鄉礁溪路四段128號旁", must: "古早味現刨花生糖＋兩球叭噗＋香菜", note: "就在柯氏蔥油餅隔壁！一鹹一甜排一次隊直接全收，潤餅皮包現刨花生磚超香。" },
+      { id: "yl-07", city: "yilan", district: "礁溪・頭城", area: "頭城老街旁", name: "阿宗芋冰城", category: "百年老店", meal: "下午茶甜點", price: "$", address: "宜蘭縣頭城鎮青雲路三段267號", must: "芋頭＋紅豆＋花生三球傳統叭噗", note: "傳承60年古早味手工冰，真材實料吃得到芋頭與花豆顆粒，入口綿密不膩。" },
+      { id: "yl-08", city: "yilan", district: "蘇澳・南方澳", area: "南方澳漁港", name: "富美活海鮮", category: "熱門美食", meal: "午晚餐", price: "$$", address: "宜蘭縣蘇澳鎮海邊路111號", must: "綜合生魚片、西魯肉、燙白蝦、炒海瓜子", note: "南方澳超老牌高CP值海產餐廳，漁港直送新鮮度滿分，飯後還會招待黑糖糕與水果。" },
+
+      // ==================== 苗栗縣 (6) ====================
+      { id: "ml-01", city: "miaoli", district: "苗栗市", area: "苗栗市天雲街", name: "江技舊記專業餛飩", category: "百年老店", meal: "早午餐", price: "$", address: "苗栗縣苗栗市天雲街1巷8號", must: "肉圓、餛飩貢丸湯、乾拌客家米苔目", note: "開業超過70年苗栗代表小吃！飽滿鮮肉餛飩搭Q彈炸肉圓，在地人從小吃到大。" },
+      { id: "ml-02", city: "miaoli", district: "苗栗市", area: "苗栗市", name: "水上人家客家美食", category: "在地人推薦", meal: "早午餐", price: "$", address: "苗栗縣苗栗市天雲街3號", must: "招牌客家水晶餃、炒米粉麵、骨頭肉湯", note: "苗栗獨有「早餐吃水晶餃」！晶瑩剔透超Q外皮包油蔥豬肉餡，早上常大排長龍。" },
+      { id: "ml-03", city: "miaoli", district: "三義鄉", area: "三義水美街", name: "金榜麵館", category: "熱門美食", meal: "午晚餐", price: "$", address: "苗栗縣三義鄉中正路170-7號", must: "豬頭肉粄條、牛肉麵、鴨蛋", note: "三義超佛心巨無霸客家麵館！超大碗鋪滿油蔥與厚實豬頭肉，附設免費停車場。" },
+      { id: "ml-04", city: "miaoli", district: "三義鄉", area: "三義市區", name: "賴新魁麵館", category: "百年老店", meal: "午晚餐", price: "$", address: "苗栗縣三義鄉中正路170之1號", must: "大骨湯粄條（加滷蛋）、骨仔肉、辣椒醬", note: "與金榜並列三義雙雄，超過70年歷史，大骨湯頭清爽油蔥香濃，特製辣醬很提味。" },
+      { id: "ml-05", city: "miaoli", district: "南庄・頭份", area: "南庄桂花巷", name: "江記花蜜桂花巷花茶湯圓", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "苗栗縣南庄鄉文化路15號", must: "桂花冰鎮湯圓（鋪滿滿時令水果與桂花釀）", note: "走進南庄桂花巷必吃！清香桂花釀淋在刨冰與手工Q湯圓上，酸甜消暑。" },
+      { id: "ml-06", city: "miaoli", district: "苑裡・通霄", area: "苑裡市場內", name: "耕牛園（苑裡市場秒殺炸雞）", category: "傳統市場美食", meal: "早午餐", price: "$", address: "苗栗縣苑裡鎮大同路（苑裡公有市場內）", must: "現炸雞腿、雞翅、雞塊（現秤搶購）", note: "傳說級菜市場秒殺炸雞！出鍋前大家拿夾子排隊秒清空，皮脆多汁超涮嘴。" },
+
+      // ==================== 台中市 (23) ====================
+      { id: "tc-01", city: "taichung", district: "中區・西區", area: "第二市場", name: "王記菜頭粿糯米腸", category: "傳統市場美食", meal: "早午餐", price: "$", address: "台中市中區三民路二段87號", must: "招牌三合一（菜頭粿＋糯米腸＋荷包蛋）", note: "第二市場早餐王者，必淋台中靈魂甜辣醬，順手買對面老賴紅茶最內行。" },
+      { id: "tc-02", city: "taichung", district: "中區・西區", area: "第二市場", name: "嵐肉燥專賣店", category: "傳統市場美食", meal: "午晚餐", price: "$", address: "台中市中區三民路二段87號（市場內36、37攤）", must: "肉燥梅花飯、雞捲、綜合丸子湯", note: "30多年市場老店，手切瘦肉肉燥香醇不膩、配白飯超順口，週一公休。" },
+      { id: "tc-03", city: "taichung", district: "中區・西區", area: "第二市場", name: "山河魯肉飯", category: "傳統市場美食", meal: "早午餐", price: "$", address: "台中市中區公有第二零售市場內", must: "爌肉飯（可挑肥瘦）、荷包蛋、麻薏湯（夏季）", note: "台中早午餐吃大塊入味爌肉的極致享受，中午前排隊人潮多，週三公休。" },
+      { id: "tc-04", city: "taichung", district: "中區・西區", area: "勤美・美村路", name: "富狀元豬腳極品餐廳", category: "熱門美食", meal: "午晚餐", price: "$$", address: "台中市西區美村路一段203號", must: "滷豬腳（腿扣/中段）、魯肉飯、爽口筍絲", note: "連年米其林必比登，紅蔥頭冰糖滷製焦糖外皮Q彈不油，週一公休。" },
+      { id: "tc-05", city: "taichung", district: "中區・西區", area: "第五市場", name: "第五市場蚵仔粥", category: "傳統市場美食", meal: "早午餐", price: "$", address: "台中市西區樂群街80號", must: "招牌蚵仔粥、脆皮紅燒肉、肉捲", note: "第五市場超高人氣名店，現炸紅燒肉外酥內嫩配鮮甜湯飯粥絕配，週一公休。" },
+      { id: "tc-06", city: "taichung", district: "中區・西區", area: "台中火車站旁", name: "宮原眼科冰淇淋", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "台中市中區中山路20號", must: "台灣茶/巧克力冰淇淋＋乳酪蛋糕與土鳳梨酥配料", note: "百年紅磚古蹟配浮誇手工冰淇淋，點雙球可免費選多款招牌糕點配料。" },
+
+      { id: "tc-07", city: "taichung", district: "北區・一中・北屯區", area: "科博館周邊", name: "阿裕壽司", category: "在地人推薦", meal: "午晚餐", price: "$", address: "台中市北區西屯路一段361號", must: "大花壽司、生魚片、蒸蛋、味噌湯", note: "台中超高CP值平價壽司傳奇，選擇極豐富，外帶速度比內用快，週一休。" },
+      { id: "tc-08", city: "taichung", district: "北區・一中・北屯區", area: "一中商圈", name: "一中豐仁冰（創始店）", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "台中市北區育才街3巷4-6號", must: "招牌酸梅豐仁冰（酸梅冰沙＋蜜花豆＋牛奶冰淇淋）", note: "開業超過70年老店，古早味酸梅細冰搭大顆鬆軟花豆與香濃冰淇淋超消暑。" },
+      { id: "tc-09", city: "taichung", district: "北區・一中・北屯區", area: "大坑風景區", name: "老芋仔芋圓", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "台中市北屯區東山路一段408-2號", must: "芋圓綜合冰、冷凍芋", note: "大坑必吃排隊名店，大甲蜜芋頭超大塊又綿密，手工芋圓Q彈有勁，附停車場。" },
+      { id: "tc-10", city: "taichung", district: "北區・一中・北屯區", area: "旱溪東路", name: "旱溪夜市（方臉師傅豆干＆鳳梨冰）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台中市東區旱溪東路一段（近北屯）", must: "方臉師傅蒜香豆干、豐原祖傳鳳梨冰、正豐原排骨酥", note: "台中在地人最推夜市！僅週二、四、五、六營業，動線寬敞且美食重複度低。" },
+
+      { id: "tc-11", city: "taichung", district: "西屯・逢甲・七期", area: "逢甲夜市", name: "明倫蛋餅（逢甲總店）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台中市西屯區福星路546號", must: "獨門甜辣醬粉漿蛋餅", note: "傳承40多年古早味軟Q粉漿蛋餅，蔥香蛋香十足，先抽號碼牌再去逛旁邊。" },
+      { id: "tc-12", city: "taichung", district: "西屯・逢甲・七期", area: "逢甲夜市", name: "官芝霖大腸包小腸", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台中市西屯區逢甲路20巷口", must: "蒜味/原味大腸包小腸", note: "逢甲夜市經典入口排隊攤，炭烤糯米腸夾肥瘦剛好香腸與滿滿配料。" },
+      { id: "tc-13", city: "taichung", district: "西屯・逢甲・七期", area: "西屯・七期", name: "屋馬燒肉（中港/國安/園邸店）", category: "熱門美食", meal: "午晚餐", price: "$$$", address: "台中市西屯區台灣大道三段300號（多間分店）", must: "雙人和牛/伊比利豬套餐、無限續喝雞湯", note: "台中燒肉霸主代表，服務細緻份量足，熱門時段務必提前 2–4 週訂位。" },
+      { id: "tc-14", city: "taichung", district: "西屯・逢甲・七期", area: "逢甲商圈", name: "刁民酸菜魚（逢甲創始店）", category: "異國料理", meal: "宵夜夜市", price: "$$", address: "台中市西屯區福星路459號", must: "秘罈酸菜魚、沙漏酥魚皮、神級奶茶", note: "台中發跡人氣王，酸辣過癮且營業到凌晨2點，宵夜場吃最不用排隊。" },
+
+      { id: "tc-15", city: "taichung", district: "南屯・南區・大里", area: "公益路戰區", name: "輕井澤鍋物（公益旗艦店）", category: "熱門美食", meal: "午晚餐", price: "$$", address: "台中市西區公益路276號（近南屯）", must: "和風燒鍋、壽喜燒、梅花豬肉鍋", note: "公益路「豪宅級裝潢＋親民鍋物」經典地標，環境氣派、聚餐絕不踩雷。" },
+      { id: "tc-16", city: "taichung", district: "南屯・南區・大里", area: "公益路戰區", name: "茶六燒肉堂（公益店）", category: "熱門美食", meal: "午晚餐", price: "$$$", address: "台中市西區公益路268號（近南屯）", must: "極黑和牛套餐、鮭魚烤飯糰、造型雪花冰", note: "輕井澤集團超人氣燒肉，肉質細緻、配餐講究，與屋馬並列台中燒肉雙雄。" },
+      { id: "tc-17", city: "taichung", district: "南屯・南區・大里", area: "忠孝夜市", name: "味泉米糕", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台中市南區忠孝路151號", must: "筒仔米糕（配肉鬆小黃瓜）、芋頭排骨酥湯", note: "忠孝夜市老牌排隊店，淋上台中東泉辣椒醬超靈魂，週二公休。" },
+      { id: "tc-18", city: "taichung", district: "南屯・南區・大里", area: "忠孝夜市", name: "正老牌麵線糊", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台中市南區合作街70-2號", must: "綜合肉羹蚵仔大腸麵線、現炸臭豆腐", note: "南區在地人宵夜愛店，柴魚湯頭香濃、料給得超大方。" },
+      { id: "tc-19", city: "taichung", district: "南屯・南區・大里", area: "公益路二段", name: "不葷主義茶餐廳", category: "素食料理", meal: "午晚餐", price: "$$", address: "台中市南屯區公益路二段21號", must: "老譚酸菜魚（素）、絲瓜湯包、蘿蔔絲酥餅", note: "超強時尚港式蔬食茶餐廳，口味道地到讓人忘記是素食，建議先訂位。" },
+
+      { id: "tc-20", city: "taichung", district: "豐原・清水・海線", area: "豐原廟東夜市", name: "清水排骨麵（廟東總店）", category: "夜市美食", meal: "午晚餐", price: "$", address: "台中市豐原區中正路167巷2-10號", must: "排骨酥麵、排骨酥米粉", note: "廟東夜市傳奇名店，排骨先炸後蒸燉到軟嫩脫骨，油蔥湯頭濃郁，週三休。" },
+      { id: "tc-21", city: "taichung", district: "豐原・清水・海線", area: "豐原廟東夜市", name: "金樹冰果室＆正兆蚵仔煎", category: "夜市美食", meal: "下午茶甜點", price: "$", address: "台中市豐原區中正路167巷（廟東夜市內）", must: "古早味鳳梨冰＋杏仁露、花生醬蚵仔煎", note: "逛廟東必吃雙絕：先吃淋濃郁花生醬的脆皮蚵仔煎，再喝百年冰涼鳳梨冰。" },
+      { id: "tc-22", city: "taichung", district: "豐原・清水・海線", area: "清水市區", name: "阿財米糕店", category: "在地人推薦", meal: "午晚餐", price: "$", address: "台中市清水區西寧路105號", must: "財伯米糕、肉羹湯、滷蛋", note: "清水米糕雙雄代表，肥嫩滷肉配Q彈糯米淋微辣紅醬，香氣逼人，週一公休。" },
+      { id: "tc-23", city: "taichung", district: "豐原・清水・海線", area: "清水・沙鹿海線", name: "華得來（清水店）", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "台中市清水區中山路207號", must: "芒果綠茶（夏季）、百香綠茶、芝士奶蓋", note: "台中海線限定超強手搖飲，果肉給得毫不手軟，來清水吃米糕必順買一杯。" },
+
+      // ==================== 彰化縣 (8) ====================
+      { id: "ch-01", city: "changhua", district: "彰化市", area: "長安街", name: "阿璋肉圓", category: "百年老店", meal: "午晚餐", price: "$", address: "彰化縣彰化市長安街144號", must: "香菇肉圓、龍骨髓湯", note: "彰化Q軟炸肉圓代表！電影取景名店，豬肉香菇內餡飽滿，內用免費附熱清湯與香菜。" },
+      { id: "ch-02", city: "changhua", district: "彰化市", area: "三民路", name: "阿三肉圓", category: "熱門美食", meal: "午晚餐", price: "$", address: "彰化縣彰化市三民路242號", must: "脆皮大干貝肉圓、龍骨髓湯", note: "彰化脆皮肉圓霸主！高溫油炸出喀滋酥脆外皮，內餡還包干貝與蛋黃，週一休。" },
+      { id: "ch-03", city: "changhua", district: "彰化市", area: "成功路", name: "阿泉爌肉飯", category: "在地人推薦", meal: "早午餐", price: "$", address: "彰化縣彰化市成功路216號", must: "爌肉飯（可選肥瘦部位）、蝦仁肉丸湯", note: "彰化早場最強爌肉飯！滷色油亮入口即化，早上 07:00 開賣常常中午後就售完。" },
+      { id: "ch-04", city: "changhua", district: "彰化市", area: "中正路二段", name: "魚市場爌肉飯", category: "在地人推薦", meal: "宵夜夜市", price: "$", address: "彰化縣彰化市中正路二段320號", must: "招牌爌肉飯、滷白菜、綜合湯", note: "彰化夜場傳奇爌肉飯！傍晚開賣前就大排長龍，往往 2–3 小時內秒殺完售。" },
+      { id: "ch-05", city: "changhua", district: "鹿港鎮", area: "鹿港第一市場", name: "王罔麵線糊", category: "百年老店", meal: "早午餐", price: "$", address: "彰化縣鹿港鎮民族路268號", must: "手工赤肉麵線糊（加點烏醋辣油更香）", note: "開業超過90年鹿港招牌！滑順白麵線搭醃漬赤肉塊，一碗銅板價超順口。" },
+      { id: "ch-06", city: "changhua", district: "鹿港鎮", area: "鹿港三民路", name: "老龍師肉包", category: "熱門美食", meal: "下午茶甜點", price: "$", address: "彰化縣鹿港鎮三民路117號", must: "香菇鮮肉包、鹹蛋糕", note: "鹿港肉包排隊王！微甜鬆軟老麵外皮夾多汁香菇腿肉，剛出爐熱吃超香，週一休。" },
+      { id: "ch-07", city: "changhua", district: "員林・北斗", area: "員林市區", name: "謝米糕（員林老牌）", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "彰化縣員林市中正路265號", must: "招牌米糕（淋肉燥＋魚鬆）、燒肉、菊花肉湯", note: "員林在地人從小吃到大的經典米糕，粒粒分明搭爽脆現炸燒肉最對味。" },
+      { id: "ch-08", city: "changhua", district: "員林・北斗", area: "北斗奠安宮旁", name: "北斗肉圓生（范氏）", category: "百年老店", meal: "午晚餐", price: "$", address: "彰化縣北斗鎮中華路192號", must: "北斗手捏肉圓（一份2顆）、四神湯", note: "台灣肉圓發源地北斗代表！外皮Q薄看得到指紋，內餡筍丁清脆鮮甜。" },
+
+      // ==================== 南投縣 (7) ====================
+      { id: "ntu-01", city: "nantou", district: "埔里鎮", area: "埔里市區", name: "菊肉圓", category: "在地人推薦", meal: "下午茶甜點", price: "$", address: "南投縣埔里鎮西安路一段33號", must: "埔里炸肉圓（內行吃法：先吃皮、剩肉加免費柴魚高湯）", note: "埔里第一名排隊肉圓！每天限時開賣常常下午就提早收攤，週二公休。" },
+      { id: "ntu-02", city: "nantou", district: "埔里鎮", area: "埔里市區", name: "胡國雄古早麵", category: "百年老店", meal: "午晚餐", price: "$", address: "南投縣埔里鎮仁愛路319號", must: "古早味切仔麵、紹興酒蛋、過貓、黑白切", note: "傳承三代埔里古早麵名店，大骨湯清甜、小菜品項豐富乾淨，好停車。" },
+      { id: "ntu-03", city: "nantou", district: "埔里鎮", area: "埔里市區", name: "Feeling18（18度C巧克力工房）", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "南投縣埔里鎮慈恩街20號", must: "義式手工冰淇淋、生巧克力、蝴蝶酥/生吐司", note: "埔里最夯甜點地標，馬告/茶香口味義式冰淇淋超有特色，附免費高山茶咖啡。" },
+      { id: "ntu-04", city: "nantou", district: "日月潭・魚池", area: "日月潭玄光寺", name: "金盆阿嬤香菇茶葉蛋", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "南投縣魚池鄉中正路338號（玄光寺碼頭）", must: "阿薩姆紅茶香菇茶葉蛋", note: "日月潭必吃傳奇！用在地阿薩姆紅茶與埔里香菇滷得入味鹹香，搭船必買兩顆。" },
+      { id: "ntu-05", city: "nantou", district: "日月潭・魚池", area: "伊達邵老街", name: "麓司岸餐坊＆伊達邵美食街", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "南投縣魚池鄉文化街108號", must: "邵族風味無菜單合菜、飯飯雞翅、小米麻糬", note: "日月潭伊達邵最經典原住民料理餐廳，老街上還能順吃紅茶與山豬肉刈包。" },
+      { id: "ntu-06", city: "nantou", district: "南投市・草屯", area: "南投市", name: "橋頭邊肉圓", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "南投縣南投市三和三路2號", must: "手工肉圓、綜合湯、涼圓（夏季）", note: "南投市老字號排隊肉圓，外皮軟Q帶米香、肉塊紮實，配清甜貢丸豆腐湯超讚。" },
+      { id: "ntu-07", city: "nantou", district: "竹山・集集", area: "竹山連雲宮廟口", name: "竹山廟口肉圓＆百年廟口米糕", category: "百年老店", meal: "早午餐", price: "$", address: "南投縣竹山鎮竹山路79號 / 52號", must: "竹筍肉圓、古早味筒仔米糕、脆丸湯", note: "竹山連雲宮前兩大百年傳奇！在地嫩筍入餡清甜脆口，去溪頭杉林溪必停站。" },
+
+      // ==================== 雲林縣 (6) ====================
+      { id: "yun-01", city: "yunlin", district: "斗六市", area: "斗六市區", name: "阿國獅魷魚嘴羹", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "雲林縣斗六市大同路112號", must: "滷魷魚嘴、魷魚嘴羹麵、滷肉飯", note: "全台少見的斗六招牌特色！整顆魷魚嘴滷得彈牙入味，啃起來超涮嘴，週三休。" },
+      { id: "yun-02", city: "yunlin", district: "斗六市", area: "斗六西市場", name: "吳記肉圓", category: "百年老店", meal: "午晚餐", price: "$", address: "雲林縣斗六市愛國街21巷10號", must: "古早味炸肉圓（一份2顆）、綜合丸湯", note: "藏在巷弄超過一甲子老店，純米外皮軟Q、淋上獨門米醬與微辣醬油超迷人。" },
+      { id: "yun-03", city: "yunlin", district: "北港鎮", area: "北港朝天宮前", name: "老受鴨肉飯", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "雲林縣北港鎮中山路104號", must: "回鄉飯（鴨肉飯）、燉鴨湯、薑絲鴨腸", note: "北港朝天宮前必吃排隊名店！手切鴨肉鋪滿香噴噴鴨油白飯，銅板價超滿足。" },
+      { id: "yun-04", city: "yunlin", district: "北港鎮", area: "北港朝天宮前", name: "福安鴨肉飯", category: "在地人推薦", meal: "午晚餐", price: "$", address: "雲林縣北港鎮中山路37號", must: "鴨肉飯、燉鴨湯、切鴨肉盤", note: "與老受並列北港鴨肉飯雙霸，滷汁偏甜帶濃郁油香，在地人也超常報到。" },
+      { id: "yun-05", city: "yunlin", district: "虎尾・西螺", area: "虎尾市區", name: "阿世香菇肉羹", category: "在地人推薦", meal: "早午餐", price: "$", address: "雲林縣虎尾鎮華南路31巷1號", must: "香菇肉羹飯/麵、乾麵、滷蛋", note: "虎尾在地超過50年老店，清甜筍絲香菇羹配大塊手捏肉條，從早上 07:00 開吃。" },
+      { id: "yun-06", city: "yunlin", district: "虎尾・西螺", area: "西螺延平老街", name: "琴連碗粿城", category: "在地特色小吃", meal: "早午餐", price: "$", address: "雲林縣西螺鎮延平路75號", must: "古早味肉燥碗粿、咖啡/黑糖米糕、苦瓜湯", note: "使用西螺在地濁水溪好米磨漿蒸製，淋上西螺純釀醬油膏米香四溢。" },
+
+      // ==================== 嘉義市 (7) ====================
+      { id: "cyc-01", city: "chiayicity", district: "東區・文化路周邊", area: "中正路・文化路", name: "林聰明沙鍋魚頭", category: "熱門美食", meal: "午晚餐", price: "$$", address: "嘉義市東區中正路361號", must: "沙鍋菜＋鮭魚頭/魚肉、火雞肉飯、冬菜蝦仁蛋湯", note: "嘉義必吃傳奇！大骨熬製微甜沙茶湯底配滿滿白菜豆皮，建議提前線上抽號。" },
+      { id: "cyc-02", city: "chiayicity", district: "東區・文化路周邊", area: "嘉義東市場旁", name: "劉里長雞肉飯", category: "在地特色小吃", meal: "早午餐", price: "$", address: "嘉義市東區公明路197號", must: "火雞肉片飯、荷包蛋、骨仔肉湯", note: "嘉義經典油蔥派雞肉飯代表，鹹香油蔥酥搭軟嫩雞肉片超銷魂，週一公休。" },
+      { id: "cyc-03", city: "chiayicity", district: "東區・文化路周邊", area: "民族路", name: "民主火雞肉飯", category: "在地人推薦", meal: "午晚餐", price: "$", address: "嘉義市東區民族路149號", must: "火雞肉片飯、獨門油蔥雞油醬、涼菜拼盤", note: "附設停車場對開車族超友善！焦香油蔥淋醬味道極濃郁，翻桌很快。" },
+      { id: "cyc-04", city: "chiayicity", district: "東區・文化路周邊", area: "光華路", name: "阿宏師火雞肉飯", category: "在地人推薦", meal: "午晚餐", price: "$", address: "嘉義市東區光華路108號", must: "火雞肉片飯、紅糟肉、味噌湯", note: "在地人與觀光客一致高評價，火雞肉片厚實鮮嫩帶皮香，晚來雞片常完售。" },
+      { id: "cyc-05", city: "chiayicity", district: "西區・火車站周邊", area: "噴水圓環旁", name: "源興御香屋", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "嘉義市西區中山路321號", must: "葡萄柚綠茶（加話梅）、香澄百香綠茶", note: "嘉義飲料神店！滿滿現挖紅寶石葡萄柚果肉配酸甜話梅，強烈建議先打電話預訂。" },
+      { id: "cyc-06", city: "chiayicity", district: "東區・文化路周邊", area: "文化路夜市", name: "郭家雞肉飯（文化路）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "嘉義市東區文化路148號", must: "雞肉飯、糯米大腸、粿仔湯", note: "逛文化路夜市必吃老牌，除了清爽雞肉飯，必點手工糯米大腸與滿滿豬雜的粿仔湯。" },
+      { id: "cyc-07", city: "chiayicity", district: "東區・文化路周邊", area: "崇文街", name: "崇文錦魯麵", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "嘉義市東區崇文街107號", must: "嘉義美乃滋白醋涼麵、錦魯麵（古早味羹麵）", note: "體驗最道地嘉義「白醋涼麵」！寬扁白麵淋濃郁麻醬與微甜美乃滋意外清爽涮嘴。" },
+
+      // ==================== 嘉義縣 (6) ====================
+      { id: "cyo-01", city: "chiayicounty", district: "民雄鄉", area: "民雄火車站旁", name: "正宗民雄鵝肉亭", category: "熱門美食", meal: "午晚餐", price: "$$", address: "嘉義縣民雄鄉和平路33號", must: "現切鹽水鵝肉（1/4隻起）、鵝油米血、桂竹筍", note: "民雄鵝肉一條街人氣霸主！鵝肉鮮嫩多汁完全不柴，份量實在價格超親民。" },
+      { id: "cyo-02", city: "chiayicounty", district: "民雄鄉", area: "省道台一線旁", name: "民雄肉包（羅記）", category: "在地特色小吃", meal: "早午餐", price: "$", address: "嘉義縣民雄鄉建國路一段171號", must: "蛋黃民雄肉包、筍丁肉包、豆漿", note: "開業一甲子24小時營業名店，走省道或下民雄交流道隨時能買顆熱騰騰肉包。" },
+      { id: "cyo-03", city: "chiayicounty", district: "民雄鄉", area: "鳳梨田園區", name: "旺萊山鳳梨文化園區", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "嘉義縣民雄鄉三興村陳厝寮1-3號", must: "現烤土鳳梨酥（免費試吃整顆）、鳳梨酵素冰", note: "逛完民雄順遊景點，大方招待一整顆神農獎鳳梨酥配阿里山高山茶，親子超愛。" },
+      { id: "cyo-04", city: "chiayicounty", district: "東石・布袋海線", area: "東石鄉", name: "東石修吳氏蚵捲", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "嘉義縣東石鄉東石村4-5號", must: "現炸蚵捲、蚵仔煎、生蚵/蒜泥鮮蚵", note: "來東石吃產地直送鮮蚵！外酥內嫩的蚵捲塞滿飽滿蚵仔，價格超佛心。" },
+      { id: "cyo-05", city: "chiayicounty", district: "東石・布袋海線", area: "布袋觀光魚市", name: "布袋魚市（雙燕蚵仔包＆海產攤）", category: "傳統市場美食", meal: "午晚餐", price: "$$", address: "嘉義縣布袋鎮中山路3號", must: "爆餡炸蚵仔包、現烤鮮蚵、花枝丸", note: "進漁市先買顆塞滿鮮蚵冬粉韭菜與整顆蛋的蚵仔包，再挑間代客料理大啖海鮮。" },
+      { id: "cyo-06", city: "chiayicounty", district: "奮起湖・阿里山", area: "奮起湖老街", name: "百年檜木甜甜圈＆奮起湖大飯店便當", category: "熱門美食", meal: "午晚餐", price: "$", address: "嘉義縣竹崎鄉中和村奮起湖50-2號", must: "現烤酥皮檜木甜甜圈、戰斧軟燒肉＆雞腿鐵路便當", note: "上阿里山必停奮起湖！空氣飄滿奶香的現烤甜甜圈外脆內Q，冷掉一樣好吃。" },
+
+      // ==================== 台南市 (12) ====================
+      { id: "tn-01", city: "tainan", district: "中西區・國華永樂", area: "永樂市場", name: "富盛號碗粿", category: "百年老店", meal: "早午餐", price: "$", address: "台南市中西區民族路三段11號", must: "黑碗粿（必加蒜泥＋哇沙米）、魚羹", note: "永樂市場超過70年老店，老在來米蒸出彈牙黑碗粿，包火燒蝦與滷肉香，週四休。" },
+      { id: "tn-02", city: "tainan", district: "中西區・國華永樂", area: "永樂市場", name: "金得春捲", category: "百年老店", meal: "早午餐", price: "$", address: "台南市中西區民族路三段19號", must: "現包香煎春捲（可客製無糖/減糖）", note: "就在富盛號旁邊！包入高麗菜、皇帝豆、蝦仁與花生糖粉，外皮微煎更香，週二休。" },
+      { id: "tn-03", city: "tainan", district: "中西區・國華永樂", area: "國華街三段", name: "阿松割包", category: "在地特色小吃", meal: "早午餐", price: "$", address: "台南市中西區國華街三段181號", must: "豬舌包（一份2顆，附清甜高湯）", note: "獨門濃郁花生醬取代花生粉！厚切軟嫩豬舌搭微酸酸菜毫無腥味，週四休。" },
+      { id: "tn-04", city: "tainan", district: "中西區・國華永樂", area: "國華街三段", name: "邱家小卷米粉", category: "熱門美食", meal: "午晚餐", price: "$", address: "台南市中西區國華街三段251號", must: "招牌小卷米粉、小卷湯", note: "米其林必比登推薦！粗米粉吸飽鮮甜清澈小卷高湯，小卷脆彈爽口，週三公休。" },
+
+      { id: "tn-05", city: "tainan", district: "中西區・保安海安", area: "保安路", name: "阿明豬心冬粉", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台南市中西區保安路72號", must: "豬心冬粉、蒜頭豬腳、鴨腳翅", note: "米其林必比登傳奇！現點現燙粉嫩脆口豬心毫無腥味，傍晚開店前排隊最快，週一休。" },
+      { id: "tn-06", city: "tainan", district: "中西區・保安海安", area: "保安路", name: "阿鳳浮水虱目魚羹", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "台南市中西區保安路59號", must: "浮水虱目魚羹（加薑絲烏醋）", note: "魚漿裡包著整塊鮮甜無刺虱目魚肚條，湯頭微甜勾芡順口，逛保安路必喝。" },
+      { id: "tn-07", city: "tainan", district: "中西區・保安海安", area: "保安路", name: "醇涎坊古早味鍋燒意麵", category: "在地人推薦", meal: "早午餐", price: "$", address: "台南市中西區保安路53號", must: "古早味鍋燒意麵（必加炸魚片＋七味粉）", note: "台南人懷念的柴魚微甜湯頭！微炸脆香意麵吸滿湯汁，從早上 06:00 就吃得到。" },
+      { id: "tn-08", city: "tainan", district: "中西區・保安海安", area: "海安路一段", name: "六千泓佐土產牛肉", category: "熱門美食", meal: "早午餐", price: "$$", address: "台南市中西區海安路一段63號", must: "第一鍋現沖溫體牛肉湯、肉燥飯", note: "台南清晨排隊傳奇！粉紅手切溫體牛配濃郁牛骨清湯，建議 05:00 左右先抽號，週二三休。" },
+
+      { id: "tn-09", city: "tainan", district: "安平區", area: "安平路", name: "文章牛肉湯（安平總店）", category: "熱門美食", meal: "早午餐", price: "$$", address: "台南市安平區安平路300號", must: "招牌溫體牛肉湯、牛肉燥飯、芥藍炒牛肉", note: "全天候吃溫體牛最方便首選！空間寬敞好排隊，附贈牛肉燥飯搭嫩牛肉超滿足。" },
+      { id: "tn-10", city: "tainan", district: "安平區", area: "安平路", name: "王氏魚皮＆同記安平豆花", category: "在地人推薦", meal: "早午餐", price: "$", address: "台南市安平區安平路612號 / 433號", must: "鮮嫩魚皮湯＋肉汁油條、傳統珍珠/檸檬豆花", note: "安平連吃絕配！先去王氏喝碗滿到炸的鮮甜魚皮湯，再去同記吃綿密豆花收尾。" },
+
+      { id: "tn-11", city: "tainan", district: "北區・東區・夜市", area: "公園南路", name: "阿憨鹹粥", category: "百年老店", meal: "早午餐", price: "$$", address: "台南市北區公園南路169號", must: "虱目魚肚鹹粥、油條、滷魚頭", note: "道地台南半粥煮法（米粒分明吸滿魚骨湯），大塊肥嫩無刺魚肚沾哇沙米超讚。" },
+      { id: "tn-12", city: "tainan", district: "北區・東區・夜市", area: "海安路三段", name: "花園夜市（二師兄滷味＆阿美芭樂）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "台南市北區海安路三段533號", must: "二師兄現滷三杯米血/雞爪、紅妃香腸大腸、統大碳烤雞排", note: "南台灣夜市霸主！僅「週四、六、日」營業，建議 18:00 前進場避開人潮高峰。" },
+
+      // ==================== 高雄市 (11) ====================
+      { id: "kh-01", city: "kaohsiung", district: "鹽埕・鼓山區", area: "鹽埕區", name: "鴨肉珍", category: "在地人推薦", meal: "午晚餐", price: "$", address: "高雄市鹽埕區五福四路258號", must: "鴨肉飯（焦香肉燥＋手切鴨肉）、綜合下水湯", note: "米其林必比登老店！無菜單直接口頭點餐，肥嫩肉燥搭無骨鴨肉神級銷魂，週二休。" },
+      { id: "kh-02", city: "kaohsiung", district: "鹽埕・鼓山區", area: "鹽埕區", name: "港園牛肉麵", category: "百年老店", meal: "午晚餐", price: "$$", address: "高雄市鹽埕區大成街55號", must: "牛肉拌麵（必加蒜泥＋白醋＋辣油）、豬腳拌麵", note: "高雄60多年傳奇名店！特製Q彈粗麵拌豬油香與軟嫩大塊牛肉，再配免費清湯。" },
+      { id: "kh-03", city: "kaohsiung", district: "鹽埕・鼓山區", area: "鹽埕區", name: "北港蔡三代筒仔米糕", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "高雄市鹽埕區河西路167號", must: "筒仔米糕（配嫩薑＋旗魚鬆）、蒸蛋湯", note: "米其林必比登推薦！綿密細滑蒸蛋湯裡竟藏著香菇與肉燥，配米糕絕配，週三休。" },
+      { id: "kh-04", city: "kaohsiung", district: "鹽埕・鼓山區", area: "西子灣・哈瑪星", name: "丹丹漢堡（西子灣店）", category: "熱門美食", meal: "早午餐", price: "$", address: "高雄市鼓山區臨海二路24號", must: "9號餐（麵線羹＋鮮脆雞腿堡）、鮮酥雞肉羹＋地瓜薯條", note: "南部限定速食南霸天！高CP值中西合璧套餐，搭輕軌去西子灣/駁二必朝聖。" },
+
+      { id: "kh-05", city: "kaohsiung", district: "前金・新興・苓雅", area: "前金區", name: "興隆居", category: "在地人推薦", meal: "早午餐", price: "$", address: "高雄市前金區六合二路186號", must: "現蒸爆汁大湯包、燒餅夾生菜果子、鹹豆漿", note: "高雄排隊早餐傳奇！拳頭大手工高麗菜豬肉湯包一咬就噴汁，週一二公休。" },
+      { id: "kh-06", city: "kaohsiung", district: "前金・新興・苓雅", area: "新興區南台路", name: "老江紅茶牛奶（南台總店）", category: "百年老店", meal: "宵夜夜市", price: "$", address: "高雄市新興區南台路51號", must: "冰鎮炭香紅茶牛奶、火腿蛋吐司（半熟蛋）", note: "24小時營業高雄老字號！濃郁炭焙紅茶加整瓶高牧鮮乳，搭奶油烤吐司超邪惡。" },
+      { id: "kh-07", city: "kaohsiung", district: "前金・新興・苓雅", area: "自強夜市", name: "南豐魯肉飯", category: "夜市美食", meal: "午晚餐", price: "$", address: "高雄市苓雅區自強三路139號", must: "大塊爌肉（魯肉）飯、獅子頭飯、苦瓜封湯", note: "高雄人叫爌肉飯為「魯肉飯」！焦糖色肥瘦三層肉入口即化，搭酸菜超下飯。" },
+
+      { id: "kh-08", city: "kaohsiung", district: "左營・三民區", area: "左營眷村", name: "劉家酸菜白肉鍋（中正堂創始店）", category: "熱門美食", meal: "午晚餐", price: "$$", address: "高雄市左營區介壽路9號", must: "炭火酸菜白肉鍋、牛肉捲餅、手工水餃、紅豆鬆糕", note: "左營必吃眷村老店！天然發酵酸白菜湯頭越煮越回甘，下午 14:30–16:30 常有半價時段。" },
+      { id: "kh-09", city: "kaohsiung", district: "左營・三民區", area: "巨蛋商圈", name: "瑞豐夜市（天使雞排＆萬國牛排）", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "高雄市左營區裕誠路南屏路", must: "天使厚切雞排、萬國鐵板牛排、沖繩酥炸大魷魚", note: "高雄人氣第一夜市！僅「週二、四、五、六、日」營業，搭捷運到巨蛋站走 5 分鐘。" },
+      { id: "kh-10", city: "kaohsiung", district: "旗津・岡山區", area: "岡山區", name: "德昌羊肉（岡山老店）", category: "百年老店", meal: "午晚餐", price: "$$", address: "高雄市岡山區柳橋西路70號", must: "當歸帶皮羊肉爐、蔥爆羊肉、沙茶羊雜", note: "來岡山必吃溫體羊！老牌當歸湯頭溫醇甘美、帶皮羊肉Q彈無腥味，聚餐超讚。" },
+      { id: "kh-11", city: "kaohsiung", district: "旗津・岡山區", area: "旗津區", name: "旗津萬三小吃部", category: "在地人推薦", meal: "午晚餐", price: "$$", address: "高雄市旗津區中洲二路162號", must: "現炒百元海產（生魚片/炸花枝/炒海瓜子）、白飯免費", note: "旗津超浮誇自助餐券海產店！端盤子自己拿現炒海鮮，份量澎湃聚餐CP值破表。" },
+
+      // ==================== 屏東縣 (8) ====================
+      { id: "pt-01", city: "pingtung", district: "屏東市", area: "屏東民族夜市", name: "正老牌屏東肉圓", category: "百年老店", meal: "早午餐", price: "$", address: "屏東縣屏東市民族路（屏東夜市69號）", must: "清蒸屏東肉圓（一份3顆）、四神湯", note: "南部蒸肉圓代表！純在來米皮軟嫩滑口、肉餡鮮甜，淋蒜泥香菜與免費清湯超讚。" },
+      { id: "pt-02", city: "pingtung", district: "屏東市", area: "屏東民族夜市", name: "上好肉粽", category: "在地人推薦", meal: "宵夜夜市", price: "$", address: "屏東縣屏東市夜市23號", must: "花生蛋黃大肉粽、味增湯", note: "24小時營業屏東老牌肉粽！南部水煮軟糯米香配滿滿花生粉與古早味醬油膏。" },
+      { id: "pt-03", city: "pingtung", district: "潮州・萬巒", area: "潮州圓環", name: "正老牌潮州冷熱冰（阿倫冰店）", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "屏東縣潮州鎮新生路120號", must: "招牌綜合冷熱冰（別攪拌、由下往上挖著吃！）", note: "潮州必吃名物！剛煮好熱呼呼花生湯圓、芋頭、湯圓鋪上清冰，冷熱交錯超銷魂。" },
+      { id: "pt-04", city: "pingtung", district: "潮州・萬巒", area: "萬巒豬腳街", name: "海鴻飯店（萬巒豬腳創始店）", category: "百年老店", meal: "午晚餐", price: "$$", address: "屏東縣萬巒鄉民和路16號", must: "招牌萬巒豬腳（必沾蒜蓉醬油）、客家粄條", note: "萬巒豬腳始祖！滷完冰鎮出極致Q脆不油膩豬皮，沾濃郁蒜蓉醬讓人停不下來。" },
+      { id: "pt-05", city: "pingtung", district: "東港・小琉球", area: "東港碼頭旁", name: "東港華僑市場（王匠生魚片＆旗魚黑輪）", category: "傳統市場美食", meal: "午晚餐", price: "$$", address: "屏東縣東港鎮朝隆路39號", must: "黑鮪魚/鮭魚厚切生魚片、瑞字號包蛋旗魚黑輪", note: "南台灣最強漁港市場！搭船去小琉球前必吃厚切生魚片配剛炸起鍋的旗魚黑輪。" },
+      { id: "pt-06", city: "pingtung", district: "東港・小琉球", area: "小琉球島上", name: "相思麵", category: "在地人推薦", meal: "早午餐", price: "$", address: "屏東縣琉球鄉上杉路31巷7號", must: "柴燒肉燥乾拌麵、炸小琉球肉丸、特製辣椒", note: "小琉球人氣第一老麵店！傳統柴火熬煮的古早味肉燥香氣迷人，只賣早午餐時段。" },
+      { id: "pt-07", city: "pingtung", district: "恆春・墾丁", area: "恆春老街", name: "夥計鴨肉冬粉", category: "在地人推薦", meal: "宵夜夜市", price: "$", address: "屏東縣恆春鎮中山路115號", must: "鴨肉冬粉、自夾煙燻滷味拼盤（米血/鴨胗/脆腸）", note: "恆春小鎮排隊傳奇！煙燻滷味超級搶手，傍晚開門就大排長龍，週三公休。" },
+      { id: "pt-08", city: "pingtung", district: "恆春・墾丁", area: "恆春老街", name: "阿伯綠豆饌", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "屏東縣恆春鎮中山路115號斜對面", must: "綜合冰/熱桂圓綠豆饌（脫殼綠豆仁）", note: "恆春古早味消暑甜品，濃稠桂圓米糕香氣配脫殼綠豆仁、粉條與碎冰超退火。" },
+
+      // ==================== 花蓮縣 (19) ====================
+      { id: "hl-01", city: "hualien", district: "花蓮市區・東大門", area: "蔥油餅街", name: "炸彈蔥油餅（黃車老牌）", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "花蓮縣花蓮市復興街102號", must: "加蛋半熟炸彈蔥油餅（微辣更香）", note: "花蓮超人氣排隊街邊小吃，油炸膨鬆外酥內Q、咬下爆漿蛋液超迷人，賣完即收。" },
+      { id: "hl-02", city: "hualien", district: "花蓮市區・東大門", area: "金三角・公正街", name: "周家蒸餃小籠包（＆公正包子）", category: "在地特色小吃", meal: "早午餐", price: "$", address: "花蓮縣花蓮市公正街4-20號", must: "厚皮小籠包、韭菜/鮮肉蒸餃、酸辣湯", note: "花蓮市區經典必吃，麵皮微甜多汁、價格佛心，早中晚來都能輕鬆解饞。" },
+      { id: "hl-03", city: "hualien", district: "花蓮市區・東大門", area: "花蓮市區", name: "液香扁食", category: "百年老店", meal: "午晚餐", price: "$", address: "花蓮縣花蓮市信義街42號", must: "招牌鮮肉扁食湯", note: "超過80年花蓮扁食始祖，全店只賣一碗扁食湯，皮薄餡鮮配芹菜油蔥清湯，週日休。" },
+      { id: "hl-04", city: "hualien", district: "花蓮市區・東大門", area: "花蓮市區", name: "廟口紅茶", category: "在地特色小吃", meal: "早午餐", price: "$", address: "花蓮縣花蓮市成功街218號", must: "鋼管紅茶、花生湯、台式馬卡龍（小西點）、蛋餅", note: "招牌特色鋼管從二樓直通冰鎮古早味紅茶，復古早點與點心超有氣氛，週三休。" },
+      { id: "hl-05", city: "hualien", district: "花蓮市區・東大門", area: "東大門夜市", name: "東大門夜市必吃串聯", category: "夜市美食", meal: "宵夜夜市", price: "$", address: "花蓮縣花蓮市重慶路415號", must: "第一家烤肉串、福町本舖檸檬汁、林記燒番麥、原住民一條街馬告香腸", note: "全台動線最舒服的夜市！分四大街區，建議傍晚 17:30 先拿第一家烤肉號碼牌再逛。" },
+      { id: "hl-06", city: "hualien", district: "花蓮市區・東大門", area: "美崙・中美路", name: "單一純賣雞湯小卷米粉", category: "熱門美食", meal: "午晚餐", price: "$", address: "花蓮縣花蓮市中美路67-2號", must: "雞湯小卷米粉（必加店家自製泡椒）", note: "鮮甜濃郁雞湯底搭一整隻彈牙小卷與紫心地瓜，淋一點泡椒與水果醋層次大爆發。" },
+
+      { id: "hl-07", city: "hualien", district: "吉安・新城・七星潭", area: "新城老街", name: "佳興冰果室", category: "熱門美食", meal: "午晚餐", price: "$", address: "花蓮縣新城鄉博愛路22號", must: "黃金檸檬汁、超大盤什錦炒麵、黃金蜆湯", note: "進出花蓮必停神店！整顆檸檬連皮加煉乳現打酸甜不苦澀，熱炒什錦麵CP值爆表，週三休。" },
+      { id: "hl-08", city: "hualien", district: "吉安・新城・七星潭", area: "吉安鄉", name: "慶豐麵店", category: "在地人推薦", meal: "午晚餐", price: "$", address: "花蓮縣吉安鄉中山路三段388號", must: "招牌肉片乾麵、煙燻三角肉、滷味切盤", note: "花蓮吉安在地人私藏排隊名店，大塊厚切肉片搭煙燻滷味超強，週一二公休。" },
+      { id: "hl-09", city: "hualien", district: "吉安・新城・七星潭", area: "七星潭海景", name: "原野牧場", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "花蓮縣新城鄉七星街9號", must: "鮮羊奶咖啡、羊奶起司蛋糕", note: "七星潭第一排漂流木海景咖啡廳，看太平洋浪花配溫醇無腥味的鮮羊奶拿鐵超療癒。" },
+      { id: "hl-10", city: "hualien", district: "吉安・新城・七星潭", area: "新城老街", name: "短腿阿鹿餅乾（花蓮新城店）", category: "咖啡甜點", meal: "下午茶甜點", price: "$$", address: "花蓮縣新城鄉博愛路47號", must: "花蓮限定可可亞奶酥曲奇", note: "就在佳興冰果室斜對面！現場烘焙濃郁巧克力香，入口即化超適合當伴手禮，週三休。" },
+
+      { id: "hl-11", city: "hualien", district: "壽豐・鳳林", area: "壽豐車站旁", name: "壽豐早點咖啡", category: "在地人推薦", meal: "早午餐", price: "$", address: "花蓮縣壽豐鄉壽豐路一段63號", must: "厚切法式吐司、紅豆餡餅、古早味蛋餅", note: "壽豐超人氣晨間美食，蓬鬆法式吐司香甜不膩，越晚越多人建議早起去吃，週三休。" },
+      { id: "hl-12", city: "hualien", district: "壽豐・鳳林", area: "壽豐市區", name: "豐春冰菓店", category: "百年老店", meal: "下午茶甜點", price: "$", address: "花蓮縣壽豐鄉壽豐路一段79號", must: "柴燒甘蔗冰（任選2料：蜜芋頭/柴燒紅豆/仙草）", note: "傳統阿摩尼亞製冰機綿密清香甘蔗冰，柴燒豆料超銷魂！冬季會休店，出發前先查。" },
+      { id: "hl-13", city: "hualien", district: "壽豐・鳳林", area: "壽豐理想大地旁", name: "立川漁場（五餅二魚餐廳）", category: "熱門美食", meal: "午晚餐", price: "$$", address: "花蓮縣壽豐鄉魚池45號", must: "炒黃金蜆、鹽烤活力鯛、清蒸貴妃魚", note: "活水湧泉養殖黃金蜆鮮甜無土味，大人小孩還能下水體驗摸蜆仔，合菜超澎湃。" },
+      { id: "hl-14", city: "hualien", district: "壽豐・鳳林", area: "壽豐老屋", name: "小和山谷 Peaceful Valley", category: "咖啡甜點", meal: "早午餐", price: "$$", address: "花蓮縣壽豐鄉壽文路43號", must: "波特酒燉牛肉咖哩、現做舒芙蕾鬆餅", note: "百年日式老屋改建超質感洋食咖啡，份量精緻氣氛絕佳，假日建議準時候位。" },
+      { id: "hl-15", city: "hualien", district: "壽豐・鳳林", area: "鳳林慢城", name: "美好花生＆明新冰菓店", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "花蓮縣鳳林鎮中和路46號 / 新生街26號", must: "慢火炒花生、溫熱花生湯、鳳林檸檬汁、三豆冰", note: "順遊鳳林國際慢城必停雙店，職人手炒花生與古早味冰菓室一次收服。" },
+
+      { id: "hl-16", city: "hualien", district: "光復・瑞穗・玉里", area: "光復糖廠", name: "花蓮觀光糖廠冰品", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "花蓮縣光復鄉糖廠街19號", must: "月明冰（香草＋生蛋黃）、紅豆鮮奶冰淇淋", note: "台九線中繼休息必停站，日式木造宿舍群配古早味冰淇淋，好停車又悠閒。" },
+      { id: "hl-17", city: "hualien", district: "光復・瑞穗・玉里", area: "瑞穗車站前", name: "瑞穗綠茶肉圓", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "花蓮縣瑞穗鄉中正北路一段22號", must: "翡翠綠茶皮肉圓、四神湯", note: "融入在地茶葉的翠綠色Q彈外皮，內餡飽滿搭粉紅甜辣醬，去瑞穗泡溫泉必吃。" },
+      { id: "hl-18", city: "hualien", district: "光復・瑞穗・玉里", area: "玉里鎮", name: "玉里橋頭臭豆腐", category: "熱門美食", meal: "下午茶甜點", price: "$", address: "花蓮縣玉里鎮民權街15號", must: "現炸脆皮臭豆腐（蘿蔔絲＋九層塔＋泡菜）", note: "全台最強臭豆腐候選人！三段油溫炸出極致酥脆，搭清爽白蘿蔔絲與九層塔超神。" },
+      { id: "hl-19", city: "hualien", district: "光復・瑞穗・玉里", area: "玉里鎮", name: "傳統美食玉里麵", category: "在地人推薦", meal: "早午餐", price: "$", address: "花蓮縣玉里鎮中山路二段94號", must: "玉里乾麵（油蔥豬油＋厚切里肌）、骨仔肉湯", note: "玉里代表靈魂小吃，麵條手工彈牙不軟爛，配一碗滿滿骨仔肉湯超滿足，週一休。" },
+
+      // ==================== 台東縣 (8) ====================
+      { id: "tt-01", city: "taitung", district: "台東市區", area: "中華路", name: "榕樹下米苔目", category: "在地特色小吃", meal: "早午餐", price: "$", address: "台東縣台東市中華路一段362號", must: "柴魚米苔目（乾/湯）、太和魚丸、滷蛋", note: "台東靈魂必吃！鋪滿會跳舞的柴魚片與特製烏醋肉燥，Q彈米苔目超順口，週三休。" },
+      { id: "tt-02", city: "taitung", district: "台東市區", area: "大同路", name: "藍蜻蜓速食專賣店", category: "熱門美食", meal: "午晚餐", price: "$", address: "台東縣台東市大同路214號", must: "炸雞全餐（雞腿/雞翅/雞塊＋脆薯）", note: "台東限定台式速食傳奇！古早味薄皮多汁現炸雞腿香氣爆棚，排隊人潮常不斷。" },
+      { id: "tt-03", city: "taitung", district: "台東市區", area: "正氣路", name: "阿鋐炸雞", category: "在地人推薦", meal: "下午茶甜點", price: "$", address: "台東縣台東市正氣路163號", must: "炸雞餐、三角骨、地瓜薯條", note: "與藍蜻蜓並列台東炸雞雙雄，許多在地人私心更推阿鋐的酥脆多汁口感。" },
+      { id: "tt-04", city: "taitung", district: "台東市區", area: "正氣路", name: "林家臭豆腐", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "台東縣台東市正氣路130號", must: "九層塔酥炸臭豆腐（小/大份）", note: "就在阿鋐炸雞斜對面！切塊炸到極酥脆，鋪上大量新鮮九層塔與酸甜泡菜超迷人。" },
+      { id: "tt-05", city: "taitung", district: "池上・關山縱谷", area: "池上鄉", name: "大池豆皮店", category: "百年老店", meal: "早午餐", price: "$", address: "台東縣池上鄉大埔路39之2號", must: "香煎手工豆包、豆花、無糖豆漿", note: "傳統柴火現場拉豆皮奇景！外酥內嫩的香煎豆包沾辣醬油超神，07:00 開賣完售即收。" },
+      { id: "tt-06", city: "taitung", district: "池上・關山縱谷", area: "池上車站前", name: "悟饕池上飯包文化故事館", category: "熱門美食", meal: "午晚餐", price: "$", address: "台東縣池上鄉忠孝路259號", must: "招牌木盒池上飯包（配Q彈池上好米）", note: "走進復古藍皮火車廂吃木片便當，品嚐粒粒飽滿香甜的正宗池上米。" },
+      { id: "tt-07", city: "taitung", district: "池上・關山縱谷", area: "關山公有市場", name: "關山臭豆腐", category: "傳統市場美食", meal: "午晚餐", price: "$", address: "台東縣關山鎮和平路87-5號（市場內）", must: "酥脆臭豆腐、乾切仔麵", note: "藏在關山菜市場內的神級臭豆腐！外酥內嫩像嫩豆腐般化口，賣完就收，週四休。" },
+      { id: "tt-08", city: "taitung", district: "東河・成功海線", area: "台十一線東河", name: "東河包子（創始老店）", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "台東縣東河鄉南東河15鄰420號", must: "招牌鮮肉包、酸菜包、竹筍包", note: "海線公路旅行必停休息站！鬆軟外皮配多汁肉餡，買兩顆去海邊吹風剛剛好。" },
+
+      // ==================== 澎湖縣 (6) ====================
+      { id: "ph-01", city: "penghu", district: "馬公市區", area: "惠民一路", name: "郵局口蔥油餅（惠民總店）", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "澎湖縣馬公市惠民一路36號", must: "加蛋炸蔥油餅（自助夾爆量小黃瓜絲＋蒜泥辣醬）", note: "澎湖第一排隊神攤！半煎炸外皮超脆，塞滿爽脆醃小黃瓜絲解膩又涮嘴。" },
+      { id: "ph-02", city: "penghu", district: "馬公市區", area: "民福路", name: "玉冠嫩仙草", category: "咖啡甜點", meal: "下午茶甜點", price: "$", address: "澎湖縣馬公市民福路32號", must: "翡翠嫩仙草刨冰（仙草冰磚直接刨！）", note: "澎湖酷暑救星！整塊濃郁仙草冰磚刨出綿密冰絲，搭芋圓紅豆西米露超銷魂。" },
+      { id: "ph-03", city: "penghu", district: "馬公市區", area: "文康早餐街", name: "文康街早餐（鐘記燒餅＆北新橋牛雜湯）", category: "在地人推薦", meal: "早午餐", price: "$", address: "澎湖縣馬公市文康街37-1號 / 34號", must: "干貝蔥蛋叉燒燒餅、濃郁原味牛雜湯", note: "馬公早晨一條龍！厚實老麵酥烤燒餅夾干貝醬，再配一碗料多鮮美的牛雜湯。" },
+      { id: "ph-04", city: "penghu", district: "馬公市區", area: "中正路商圈", name: "馬路益燒肉飯", category: "熱門美食", meal: "午晚餐", price: "$", address: "澎湖縣馬公市中正路7巷5號", must: "燒肉併花枝排飯、臭豆腐、酸菜蛤蜊湯", note: "馬公高人氣排隊餐館，炭香醃漬炸燒肉配滿滿新鮮花枝排，份量超飽足，週二休。" },
+      { id: "ph-05", city: "penghu", district: "白沙・西嶼北環", area: "澎湖跨海大橋旁", name: "易家仙人掌冰", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "澎湖縣白沙鄉通梁村191-2號", must: "招牌天然紫紅仙人掌冰（兩球）", note: "跨海大橋旁必打卡創始老店，天然仙人掌果酸甜帶微黏滑感，消暑又特別。" },
+      { id: "ph-06", city: "penghu", district: "白沙・西嶼北環", area: "西嶼鯨魚洞旁", name: "小萍的店（小管麵線）", category: "在地特色小吃", meal: "午晚餐", price: "$", address: "澎湖縣西嶼鄉小門村11-3號", must: "鮮甜小管麵線、海膽/紫菜炒蛋（附免費小魚干醬）", note: "北環看鯨魚洞必吃！現撈鮮脆小管配澎湖手工麵線，桌上干貝小魚干醬超開胃。" },
+
+      // ==================== 金門縣 (6) ====================
+      { id: "km-01", city: "kinmen", district: "金城老街", area: "金城莒光路", name: "永春廣東粥", category: "百年老店", meal: "早午餐", price: "$", address: "金門縣金城鎮莒光路162之2號", must: "無米粒金門廣東粥（肉丸/豬肝/魚丸/蛋花）", note: "金門必吃靈魂早餐！熬到化開如米湯的綿密粥糜，一定要買根油條沾著吃。" },
+      { id: "km-02", city: "kinmen", district: "金城老街", area: "金城菜市場", name: "和記百年油條", category: "百年老店", meal: "早午餐", price: "$", address: "金門縣金城鎮菜市場路46號", must: "手工現炸胖油條（偏軟Q微甜像雙胞胎口感）", note: "金門油條與台灣本島酥脆派不同，鬆軟帶嚼勁，單吃或沾廣東粥都超迷人。" },
+      { id: "km-03", city: "kinmen", district: "金城老街", area: "金城・漁村", name: "良金牧場（溫體酒糟牛肉麵）", category: "熱門美食", meal: "午晚餐", price: "$$$", address: "金門縣金湖鎮漁村160號（金城亦有分店）", must: "現沖金門溫體酒糟牛肉麵", note: "吃高粱酒糟長大的金門牛現切上桌，淋熱牛骨高湯瞬間轉粉嫩，肉香四溢。" },
+      { id: "km-04", city: "kinmen", district: "金城老街", area: "金城模範街", name: "科記廣東粥＆手工蛋捲", category: "在地特色小吃", meal: "早午餐", price: "$", address: "金門縣金城鎮莒光路一段45號", must: "招牌廣東粥、花生湯、現捲炭香金門蛋捲", note: "金城老街超人氣名店，吃飽順便在模範街周邊逛老洋樓買炭烤蛋捲。" },
+      { id: "km-05", city: "kinmen", district: "金湖・山外", area: "山外車站旁", name: "談天樓", category: "百年老店", meal: "下午茶甜點", price: "$", address: "金門縣金湖鎮復興路3號", must: "手工芝麻湯圓剉冰（麥芽糖冰）、熱酒釀湯圓", note: "開業超過一甲子阿兵哥共同記憶！皮Q流沙芝麻湯圓配獨家麥芽糖冰超讚，週三休。" },
+      { id: "km-06", city: "kinmen", district: "沙美・金沙", area: "沙美摩洛哥老街", name: "閩式燒餅專賣店", category: "在地特色小吃", meal: "下午茶甜點", price: "$", address: "金門縣金沙鎮博愛街48號", must: "圓形鹹燒餅（青蔥豬肉）、長形甜燒餅（麥芽糖）", note: "金門必搶伴手禮！層次分明酥到掉渣，常被整盒掃空建議提前電話預訂，週四休。" },
+
+      // ==================== 連江縣・馬祖 (5) ====================
+      { id: "ms-01", city: "matsu", district: "南竿鄉", area: "介壽獅子市場二樓", name: "阿妹的店鼎邊糊", category: "傳統市場美食", meal: "早午餐", price: "$", address: "連江縣南竿鄉介壽村（獅子市場2樓）", must: "鮮魚湯鼎邊糊、手工燕餃湯", note: "馬祖最道地早餐！米漿沿鍋邊現烙滑進鮮魚湯裡，配魚肉白帶魚鮮甜爆表，約 09:30 售完。" },
+      { id: "ms-02", city: "matsu", district: "南竿鄉", area: "介壽村", name: "萬家香二店", category: "在地人推薦", meal: "早午餐", price: "$", address: "連江縣南竿鄉介壽村162號", must: "招牌狗麵（手工棍麵）、扁肉餛飩湯", note: "「狗麵」即馬祖話「棍麵」，手工擀製麵條帶迷人麥香與Q勁，配皮薄餛飩湯超滿足。" },
+      { id: "ms-03", city: "matsu", district: "南竿鄉", area: "馬港天后宮前", name: "大眾飲食店", category: "熱門美食", meal: "午晚餐", price: "$$", address: "連江縣南竿鄉馬祖村80號", must: "老酒麵線、紅糟炒飯、馬祖淡菜、炸紅糟鰻", note: "馬港超人氣閩東合菜老店！一次吃遍馬祖四大名物：老酒、紅糟、淡菜與繼光餅。" },
+      { id: "ms-04", city: "matsu", district: "北竿鄉", area: "芹壁/塘岐", name: "鏡沃小吃部（老酒麵線）", category: "在地人推薦", meal: "午晚餐", price: "$", address: "連江縣北竿鄉芹壁村75號", must: "祖傳馬祖老酒麵線（荷包蛋＋紅糟肉絲）", note: "藏在夢幻石頭屋芹壁聚落的老店！酒香醇厚溫順暖胃，邊看海景邊吃超難忘。" },
+      { id: "ms-05", city: "matsu", district: "北竿鄉", area: "塘岐老街", name: "阿婆魚麵", category: "百年老店", meal: "午晚餐", price: "$", address: "連江縣北竿鄉中山路168號", must: "手工現煮魚麵（配魚丸/魚餃）、炸魚麵零嘴", note: "新鮮鰻魚肉打成魚漿手工擀製成麵條，越嚼越鮮香，還能買整包乾魚麵回家煮。" }
+    ];
+
+    // =========================================================================
+    // 3. State, Theme & Persistence
+    // =========================================================================
+    const LS_KEYS = {
+      saved: "tw_food_guide_saved_v1",
+      visited: "tw_food_guide_visited_v1",
+      custom: "tw_food_guide_custom_v1",
+      theme: "tw_food_guide_theme_v1"
+    };
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    // Theme init
+    (function initTheme() {
+      const saved = loadJSON(LS_KEYS.theme, null);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      updateThemeBtn(theme);
+    })();
+
+    function updateThemeBtn(theme) {
+      const btn = document.getElementById("btn-theme");
+      if (btn) btn.textContent = theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+    }
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = curr === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      saveJSON(LS_KEYS.theme, next);
+      updateThemeBtn(next);
+    });
+
+    const state = {
+      city: "taipei",
+      activeRegionTab: "north",
+      showAllCounties: false,
+      district: "all",
+      search: "",
+      category: "all",
+      meal: "all",
+      pocketFilter: "all",
+      radarCustomRegion: "",
+      savedIds: new Set(loadJSON(LS_KEYS.saved, [])),
+      visitedIds: new Set(loadJSON(LS_KEYS.visited, [])),
+      customSpots: loadJSON(LS_KEYS.custom, [])
+    };
+
+    function getAllSpots() { return [...state.customSpots, ...BASE_SPOTS]; }
+    function escapeHTML(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function buildMapUrl(query) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query.trim());
+    }
+    function getCityLabel(cityKey) {
+      return (CITY_META[cityKey] && CITY_META[cityKey].name) || "其他地區";
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function getActiveRadarRegion() {
+      const custom = state.radarCustomRegion.trim();
+      if (custom) return custom;
+      if (state.city === "pocket" || state.city === "all") {
+        if (state.district !== "all" && REGION_GROUPS[state.district]) {
+          return "台灣" + REGION_GROUPS[state.district].label;
+        }
+        return "台灣";
+      }
+      const meta = CITY_META[state.city];
+      if (!meta) return "台灣";
+      if (state.district !== "all") return meta.mapBase + " " + state.district.split("・")[0];
+      return meta.mapBase;
+    }
+
+    function populateCitySelect() {
+      const sel = document.getElementById("f-city");
+      sel.innerHTML = Object.entries(REGION_GROUPS).map(([, grp]) => {
+        const opts = grp.cities.map(k => `<option value="${k}">${escapeHTML(CITY_META[k].name)}</option>`).join("");
+        return `<optgroup label="${escapeHTML(grp.label)}">${opts}</optgroup>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. Renderers
+    // =========================================================================
+    function updateStats() {
+      document.getElementById("stat-total").textContent = getAllSpots().length;
+      document.getElementById("stat-saved").textContent = state.savedIds.size;
+      document.getElementById("stat-visited").textContent = state.visitedIds.size;
+      document.getElementById("pill-pocket-count").textContent = state.savedIds.size;
+      document.getElementById("mnav-pocket-lbl").textContent = state.savedIds.size ? `口袋(${state.savedIds.size})` : "口袋";
+    }
+
+    function renderFeaturedPills() {
+      document.querySelectorAll(".featured-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.city === state.city);
+      });
+    }
+
+    function renderCountyNavigator() {
+      document.querySelectorAll(".region-tab[data-region-tab]").forEach(btn => {
+        btn.classList.toggle("active", !state.showAllCounties && btn.dataset.regionTab === state.activeRegionTab);
+      });
+      document.getElementById("btn-toggle-all-counties").textContent =
+        state.showAllCounties ? "收合為分區檢視 ▴" : "展開全部 22 縣市 ▾";
+
+      const countByCity = {};
+      getAllSpots().forEach(s => { countByCity[s.city] = (countByCity[s.city] || 0) + 1; });
+
+      const list = state.showAllCounties ? CITY_ORDER : REGION_GROUPS[state.activeRegionTab].cities;
+      document.getElementById("county-pills").innerHTML = list.map(k => {
+        const meta = CITY_META[k];
+        const star = meta.featured ? "★ " : "";
+        return `<button type="button" data-county="${k}" class="county-chip ${state.city === k ? "active" : ""}">${star}${escapeHTML(meta.name)} <span style="opacity:.7">(${countByCity[k] || 0})</span></button>`;
+      }).join("");
+    }
+
+    function renderDistrictTabs() {
+      const container = document.getElementById("district-tabs");
+      const allSpots = getAllSpots();
+
+      if (state.city === "all") {
+        const tabs = [
+          { key: "all", label: "全台 22 縣市" },
+          { key: "north", label: "北部 (7)" },
+          { key: "central", label: "中部 (5)" },
+          { key: "south", label: "南部 (5)" },
+          { key: "east", label: "東部 (2)" },
+          { key: "islands", label: "離島 (3)" }
+        ];
+        container.innerHTML = tabs.map(t => {
+          const cnt = t.key === "all" ? allSpots.length : allSpots.filter(s => CITY_META[s.city]?.region === t.key).length;
+          return `<button type="button" data-district="${t.key}" class="district-tab ${state.district === t.key ? "active" : ""}">${t.label} (${cnt})</button>`;
+        }).join("");
+        return;
+      }
+
+      if (state.city === "pocket") {
+        const savedList = allSpots.filter(s => state.savedIds.has(s.id));
+        const used = CITY_ORDER.filter(c => savedList.some(s => s.city === c));
+        container.innerHTML = ["all", ...used].map(k => {
+          const cnt = k === "all" ? savedList.length : savedList.filter(s => s.city === k).length;
+          const lbl = k === "all" ? "全部收藏縣市" : getCityLabel(k);
+          return `<button type="button" data-district="${k}" class="district-tab ${state.district === k ? "active" : ""}">${escapeHTML(lbl)} (${cnt})</button>`;
+        }).join("");
+        return;
+      }
+
+      const meta = CITY_META[state.city];
+      const citySpots = allSpots.filter(s => s.city === state.city);
+      const extra = [...new Set(citySpots.map(s => s.district))].filter(d => !meta.districts.includes(d));
+      container.innerHTML = ["all", ...meta.districts, ...extra].map(d => {
+        const cnt = d === "all" ? citySpots.length : citySpots.filter(s => s.district === d).length;
+        const lbl = d === "all" ? "全部分區" : d;
+        return `<button type="button" data-district="${escapeHTML(d)}" class="district-tab ${state.district === d ? "active" : ""}">${escapeHTML(lbl)} (${cnt})</button>`;
+      }).join("");
+    }
+
+    function renderPocketToolbar() {
+      const bar = document.getElementById("pocket-toolbar");
+      bar.classList.toggle("show", state.city === "pocket");
+      document.querySelectorAll(".pocket-filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pocketFilter === state.pocketFilter);
+      });
+    }
+
+    function getFilteredSpots() {
+      const q = state.search.trim().toLowerCase();
+      return getAllSpots().filter(s => {
+        if (state.city === "pocket") {
+          if (!state.savedIds.has(s.id)) return false;
+          if (state.district !== "all" && s.city !== state.district) return false;
+          if (state.pocketFilter === "todo" && state.visitedIds.has(s.id)) return false;
+          if (state.pocketFilter === "visited" && !state.visitedIds.has(s.id)) return false;
+        } else if (state.city === "all") {
+          if (state.district !== "all" && CITY_META[s.city]?.region !== state.district) return false;
+        } else {
+          if (s.city !== state.city) return false;
+          if (state.district !== "all" && s.district !== state.district) return false;
+        }
+        if (state.category !== "all" && s.category !== state.category) return false;
+        if (state.meal !== "all" && s.meal !== state.meal) return false;
+        if (q) {
+          const hay = [getCityLabel(s.city), s.name, s.district, s.area, s.category, s.must, s.address, s.note].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const spots = getFilteredSpots();
+
+      if (state.city === "pocket") {
+        document.getElementById("view-title").textContent = "⭐ 我的全台美食口袋名單";
+        document.getElementById("view-subtitle").textContent = "可透過「🔄 跨裝置同步」在 iPhone 與 iPad 之間同步收藏與踩點紀錄";
+      } else if (state.city === "all") {
+        const lbl = state.district === "all" ? "全台 22 縣市" : REGION_GROUPS[state.district].label;
+        document.getElementById("view-title").textContent = `🇹🇼 ${lbl}美食總覽`;
+        document.getElementById("view-subtitle").textContent = "支援跨全台 22 縣市即時關鍵字搜尋（例：臭豆腐、牛肉麵、米糕）";
+      } else {
+        const meta = CITY_META[state.city];
+        document.getElementById("view-title").textContent = `${meta.name}美食攻略${state.district === "all" ? "" : " — " + state.district}`;
+        document.getElementById("view-subtitle").textContent = meta.subtitle;
+      }
+
+      document.getElementById("result-count").textContent = `${spots.length} 間店家`;
+
+      if (spots.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        document.getElementById("empty-title").textContent =
+          (state.city === "pocket" && state.savedIds.size === 0) ? "口袋名單目前是空的" : "目前條件沒有符合的店家";
+        return;
+      }
+
+      empty.classList.remove("show");
+      const showCityPrefix = state.city === "all" || state.city === "pocket";
+
+      grid.innerHTML = spots.map(s => {
+        const isSaved = state.savedIds.has(s.id);
+        const isVisited = state.visitedIds.has(s.id);
+        const isCustom = String(s.id).startsWith("custom-");
+        const mapUrl = buildMapUrl(`${s.name} ${s.address || getCityLabel(s.city)}`);
+        return `
+          <article class="food-card ${isVisited ? "visited" : ""}">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge-dist">${showCityPrefix ? escapeHTML(getCityLabel(s.city)) + " · " : ""}${escapeHTML(s.district)}</span>
+                  <span class="badge-cat">${escapeHTML(s.category)}</span>
+                </div>
+                <span class="price-meta">${escapeHTML(s.price || "$")} · ${escapeHTML(s.meal)}</span>
+              </div>
+              <h3 class="store-name">${escapeHTML(s.name)}${isCustom ? " <span class=\"badge-dist\">自訂</span>" : ""}</h3>
+              <p class="store-addr">📍 ${s.area ? escapeHTML(s.area) + "｜" : ""}${escapeHTML(s.address || "請由地圖查詢")}</p>
+              ${s.must ? `<div class="must-box"><strong>必點招牌：</strong>${escapeHTML(s.must)}</div>` : ""}
+              ${s.note ? `<p class="store-note">${escapeHTML(s.note)}</p>` : ""}
+            </div>
+            <div class="card-actions">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="act-link">🗺️ 地圖導航</a>
+              <button type="button" data-action="save" data-id="${escapeHTML(s.id)}" class="act-btn ${isSaved ? "saved" : ""}">${isSaved ? "★ 已收藏" : "☆ 收藏"}</button>
+              <button type="button" data-action="visit" data-id="${escapeHTML(s.id)}" class="act-btn ${isVisited ? "done" : ""}">${isVisited ? "✓ 已踩點" : "○ 踩點"}</button>
+              ${isCustom ? `<button type="button" data-action="delete" data-id="${escapeHTML(s.id)}" class="act-del">刪除</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderStrategy() {
+      const isGlobal = state.city === "all" || state.city === "pocket";
+      const list = isGlobal ? ALL_TAIWAN_STRATEGY : (CITY_META[state.city]?.strategy || ALL_TAIWAN_STRATEGY);
+      const titleName = isGlobal ? "全台環島" : CITY_META[state.city].name;
+      document.getElementById("strategy-title").textContent = `⏰ ${titleName}覓食時段與動線攻略`;
+      document.getElementById("strategy-grid").innerHTML = list.map(b => `
+        <div class="strategy-card">
+          <div class="strategy-head">${b.icon} ${escapeHTML(b.title)}</div>
+          <ul class="strategy-list">${b.items.map(i => `<li>${escapeHTML(i)}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+    }
+
+    function renderRadar() {
+      const region = getActiveRadarRegion();
+      document.getElementById("radar-active-label").textContent = region;
+      document.getElementById("radar-buttons").innerHTML = RADAR_CATEGORIES.map(c => `
+        <a href="${buildMapUrl(region + " " + c.query)}" target="_blank" rel="noopener noreferrer" class="radar-btn">
+          <span>${c.icon} ${escapeHTML(c.label)}</span>
+          <span class="radar-arrow">↗</span>
+        </a>
+      `).join("");
+    }
+
+    function selectCity(cityKey) {
+      state.city = cityKey;
+      state.district = "all";
+      state.radarCustomRegion = "";
+      document.getElementById("radar-region-input").value = "";
+      if (CITY_META[cityKey]) state.activeRegionTab = CITY_META[cityKey].region;
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderFeaturedPills();
+      renderCountyNavigator();
+      renderDistrictTabs();
+      renderPocketToolbar();
+      renderCards();
+      renderStrategy();
+      renderRadar();
+    }
+
+    // =========================================================================
+    // 5. Event Listeners
+    // =========================================================================
+    document.querySelectorAll(".featured-pill").forEach(btn => btn.addEventListener("click", () => selectCity(btn.dataset.city)));
+    document.querySelectorAll(".region-tab[data-region-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.showAllCounties = false;
+        state.activeRegionTab = btn.dataset.regionTab;
+        renderCountyNavigator();
+      });
+    });
+    document.getElementById("btn-toggle-all-counties").addEventListener("click", () => {
+      state.showAllCounties = !state.showAllCounties;
+      renderCountyNavigator();
+    });
+    document.getElementById("county-pills").addEventListener("click", e => {
+      const btn = e.target.closest(".county-chip");
+      if (btn) selectCity(btn.dataset.county);
+    });
+    document.getElementById("district-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".district-tab");
+      if (!btn) return;
+      state.district = btn.dataset.district;
+      renderDistrictTabs();
+      renderCards();
+      renderRadar();
+    });
+    document.querySelectorAll(".pocket-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.pocketFilter = btn.dataset.pocketFilter;
+        renderPocketToolbar();
+        renderCards();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => { state.search = e.target.value; renderCards(); });
+    document.getElementById("category-select").addEventListener("change", e => { state.category = e.target.value; renderCards(); });
+    document.getElementById("meal-select").addEventListener("change", e => { state.meal = e.target.value; renderCards(); });
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      state.search = ""; state.category = "all"; state.meal = "all";
+      document.getElementById("search-input").value = "";
+      document.getElementById("category-select").value = "all";
+      document.getElementById("meal-select").value = "all";
+      renderCards();
+    });
+    document.getElementById("toggle-filters-mobile").addEventListener("click", () => {
+      document.getElementById("filter-panel").classList.toggle("mobile-hidden");
+    });
+
+    // Card Actions
+    document.getElementById("cards-grid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const { id, action } = btn.dataset;
+      if (action === "save") {
+        if (state.savedIds.has(id)) { state.savedIds.delete(id); showToast("已移出口袋名單"); }
+        else { state.savedIds.add(id); showToast("已收藏到口袋名單 ⭐"); }
+        saveJSON(LS_KEYS.saved, [...state.savedIds]);
+      } else if (action === "visit") {
+        if (state.visitedIds.has(id)) { state.visitedIds.delete(id); showToast("已取消踩點"); }
+        else { state.visitedIds.add(id); state.savedIds.add(id); saveJSON(LS_KEYS.saved, [...state.savedIds]); showToast("踩點成功 ✅"); }
+        saveJSON(LS_KEYS.visited, [...state.visitedIds]);
+      } else if (action === "delete") {
+        state.customSpots = state.customSpots.filter(s => s.id !== id);
+        state.savedIds.delete(id); state.visitedIds.delete(id);
+        saveJSON(LS_KEYS.custom, state.customSpots);
+        saveJSON(LS_KEYS.saved, [...state.savedIds]);
+        saveJSON(LS_KEYS.visited, [...state.visitedIds]);
+        showToast("已刪除自訂店家");
+      }
+      updateStats(); renderCountyNavigator(); renderDistrictTabs(); renderCards();
+    });
+
+    // Radar
+    document.getElementById("radar-region-input").addEventListener("input", e => { state.radarCustomRegion = e.target.value; renderRadar(); });
+    document.querySelectorAll(".quick-radar-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.radarCustomRegion = btn.dataset.quickRegion;
+        document.getElementById("radar-region-input").value = btn.dataset.quickRegion;
+        renderRadar();
+        showToast("雷達地區：" + btn.dataset.quickRegion);
+      });
+    });
+
+    // Mobile Bottom Bar
+    document.querySelectorAll(".mnav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mnav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.mnav;
+        if (mode === "featured") {
+          document.getElementById("top-anchor").scrollIntoView({ behavior: "smooth" });
+        } else if (mode === "counties") {
+          state.showAllCounties = true;
+          renderCountyNavigator();
+          document.getElementById("county-box").scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (mode === "search") {
+          selectCity("all");
+          document.getElementById("filter-panel").classList.remove("mobile-hidden");
+          document.getElementById("district-section").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("search-input").focus(), 300);
+        } else if (mode === "radar") {
+          document.getElementById("radar-section").scrollIntoView({ behavior: "smooth" });
+        } else if (mode === "pocket") {
+          selectCity("pocket");
+          document.getElementById("district-section").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    // Copy Pocket List
+    document.getElementById("btn-copy-pocket").addEventListener("click", async () => {
+      const saved = getAllSpots().filter(s => state.savedIds.has(s.id));
+      if (!saved.length) return showToast("口袋名單目前沒有店家");
+      const lines = ["【我的全台美食口袋名單】"];
+      CITY_ORDER.forEach(c => {
+        const list = saved.filter(s => s.city === c);
+        if (!list.length) return;
+        lines.push(`\n▸ ${getCityLabel(c)}`);
+        list.forEach(s => lines.push(`- [${state.visitedIds.has(s.id) ? "已吃" : "想吃"}] ${s.name}（${s.district}）｜必點：${s.must || "在地招牌"}`));
+      });
+      try { await navigator.clipboard.writeText(lines.join("\n")); showToast(`已複製 ${saved.length} 間清單！`); }
+      catch { showToast("無法自動複製，請改用同步碼功能"); }
+    });
+
+    // Add Custom Modal
+    const addModal = document.getElementById("add-modal");
+    function openAddModal() {
+      if (CITY_META[state.city]) {
+        document.getElementById("f-city").value = state.city;
+        document.getElementById("f-district").value = state.district === "all" ? (CITY_META[state.city].districts[0] || "") : state.district;
+      }
+      addModal.classList.add("open");
+    }
+    function closeAddModal() { addModal.classList.remove("open"); }
+    document.getElementById("btn-open-add").addEventListener("click", openAddModal);
+    document.getElementById("btn-add-from-pocket").addEventListener("click", openAddModal);
+    document.getElementById("btn-close-add").addEventListener("click", closeAddModal);
+    document.getElementById("btn-cancel-add").addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", e => { if (e.target === addModal) closeAddModal(); });
+
+    document.getElementById("custom-spot-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value.trim();
+      const city = document.getElementById("f-city").value;
+      const district = document.getElementById("f-district").value.trim();
+      if (!name || !district) return;
+      const newSpot = {
+        id: "custom-" + Date.now(),
+        city, district, area: district, name,
+        category: document.getElementById("f-category").value,
+        meal: document.getElementById("f-meal").value,
+        price: "$",
+        address: document.getElementById("f-note").value.trim() || district,
+        must: document.getElementById("f-must").value.trim() || "私房推薦",
+        note: document.getElementById("f-note").value.trim()
+      };
+      state.customSpots.unshift(newSpot);
+      state.savedIds.add(newSpot.id);
+      saveJSON(LS_KEYS.custom, state.customSpots);
+      saveJSON(LS_KEYS.saved, [...state.savedIds]);
+      e.target.reset();
+      closeAddModal();
+      renderAll();
+      showToast(`已新增「${name}」⭐`);
+    });
+
+    // Cross-Device Sync Modal (iPhone <-> iPad)
+    const syncModal = document.getElementById("sync-modal");
+    function openSyncModal() {
+      document.getElementById("sync-code-box").value = "";
+      syncModal.classList.add("open");
+    }
+    function closeSyncModal() { syncModal.classList.remove("open"); }
+    document.getElementById("btn-open-sync").addEventListener("click", openSyncModal);
+    document.getElementById("btn-sync-from-pocket").addEventListener("click", openSyncModal);
+    document.getElementById("btn-close-sync").addEventListener("click", closeSyncModal);
+    syncModal.addEventListener("click", e => { if (e.target === syncModal) closeSyncModal(); });
+
+    document.getElementById("btn-export-sync").addEventListener("click", async () => {
+      const payload = {
+        v: 1,
+        saved: [...state.savedIds],
+        visited: [...state.visitedIds],
+        custom: state.customSpots
+      };
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const box = document.getElementById("sync-code-box");
+      box.value = code;
+      box.select();
+      try { await navigator.clipboard.writeText(code); showToast("同步碼已複製！傳到另一台裝置貼上即可"); }
+      catch { showToast("已產生同步碼，請手動全選複製"); }
+    });
+
+    document.getElementById("btn-import-sync").addEventListener("click", () => {
+      const raw = document.getElementById("sync-code-box").value.trim();
+      if (!raw) return showToast("請先貼上同步碼");
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (Array.isArray(data.saved)) data.saved.forEach(id => state.savedIds.add(id));
+        if (Array.isArray(data.visited)) data.visited.forEach(id => state.visitedIds.add(id));
+        if (Array.isArray(data.custom)) {
+          const existing = new Set(state.customSpots.map(s => s.id));
+          data.custom.forEach(sp => { if (sp && sp.id && !existing.has(sp.id)) state.customSpots.push(sp); });
+        }
+        saveJSON(LS_KEYS.saved, [...state.savedIds]);
+        saveJSON(LS_KEYS.visited, [...state.visitedIds]);
+        saveJSON(LS_KEYS.custom, state.customSpots);
+        closeSyncModal();
+        renderAll();
+        showToast("已成功合併同步手機／iPad 口袋名單！🎉");
+      } catch {
+        showToast("同步碼格式有誤，請確認完整貼上");
+      }
+    });
+
+    populateCitySelect();
+    renderAll();
+  </script>
+</body>
+</html>
